@@ -13,7 +13,7 @@
 \usepackage{float}
 
 \sloppy
-\newcommand{\pergunta}[1]{\vspace{4pt}\noindent\textbf{#1}\par\nopagebreak\vspace{1pt}\noindent}
+\newcommand{\pergunta}[1]{\vspace{2pt}\noindent\textbf{#1}\par\nopagebreak\noindent}
 
 \title{Trabalho 3 --- Raciocínio em NeSy AI}
 
@@ -59,7 +59,7 @@ Quando LTN ou LBM encerram com $v > 0$ violações, o laço MaxSAT trata R1--R4 
 
 O benchmark compreende 30 instâncias distribuídas igualmente em três níveis de dificuldade: 10 fáceis (10 pistas, solução única), 10 médias (7 pistas, solução única) e 10 difíceis (4 pistas, subdeterminadas). Adicionalmente, foram geradas 10 instâncias inconsistentes (com uma pista conflitante em R5) para avaliar o reparo MaxSAT em cenários insatisfatíveis. Os resultados consolidados aparecem na Tabela~\ref{tab:geral} e na Figura~\ref{fig:desempenho}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Desempenho médio de LTN e LBM no benchmark (30 instâncias, semente 42) e impacto do reparo MaxSAT.}
 \label{tab:geral}
@@ -81,18 +81,18 @@ Incons. (10) & LTN+MaxSAT (deg/rnd/grd) & 90\% / 100\% / 90\%   & 2,417 / 2,403 
 \end{tabular}}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.98\linewidth]{figs/fig_desempenho_dificuldade.pdf}
+\includegraphics[width=0.88\linewidth]{figs/fig_desempenho_dificuldade.pdf}
 \caption{Comparação da taxa de solução e do tempo médio (em escala logarítmica) de LTN e LBM nos três níveis de dificuldade. O gráfico evidencia o compromisso entre os métodos: o LBM é mais de uma ordem de grandeza mais rápido em todos os níveis, enquanto o LTN mantém maior taxa de solução nas instâncias médias e difíceis.}
 \label{fig:desempenho}
 \end{figure}
 
 No benchmark principal, o reparo MaxSAT elevou tanto o LBM (de 53,3\% para 100\%) quanto o LTN (de 70,0\% para 100\%) em todas as três heurísticas, conforme ilustrado na Figura~\ref{fig:maxsat}. Nas 10 instâncias inconsistentes, onde nenhuma solução existe sem relaxar pistas, o laço LBM+MaxSAT resolveu 100\% dos casos em menos de 0,08~s por tabuleiro, enquanto LTN+MaxSAT atingiu 100\% com \texttt{random} e 90\% com \texttt{degree} e \texttt{greedy} dentro do teto de 4 iterações.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.98\linewidth]{figs/fig_maxsat_reparos.pdf}
+\includegraphics[width=0.88\linewidth]{figs/fig_maxsat_reparos.pdf}
 \caption{Número médio de reparos de pistas executados pelas três heurísticas MaxSAT (\texttt{degree}, \texttt{random} e \texttt{greedy}) no benchmark principal e no conjunto inconsistente. O gráfico mostra que as três heurísticas atingem médias próximas (0,50 a 0,70 reparos no benchmark e 1,50 a 1,70 em instâncias inconsistentes), com leve vantagem de \texttt{random} no LBM ao escapar de simetrias locais.}
 \label{fig:maxsat}
 \end{figure}
@@ -104,7 +104,7 @@ Esta seção responde diretamente às cinco perguntas obrigatórias da comparaç
 \pergunta{1. Solução idêntica? Para cada tabuleiro, LTN e LBM chegaram ao mesmo tabuleiro final? Se não, quantas células diferem? Apresente uma tabela ``tabuleiro $\times$ células diferentes''.}
 R: Os dois métodos chegaram exatamente ao mesmo tabuleiro final em 11 das 30 instâncias avaliadas com semente 42, sendo 9 no nível fácil, 2 no médio e 0 no difícil, conforme detalhado na Tabela~\ref{tab:parapar}. A distância média cresce conforme o número de pistas diminui, passando de 0,3 células diferentes no nível fácil para 3,5 no médio e 7,6 no difícil. No nível fácil, ambos convergem para a única solução válida em 9 dos 10 tabuleiros (divergindo apenas em \texttt{facil\_04}, onde o LTN falhou); já nos níveis médio e difícil, as diferenças refletem tanto falhas parciais de um dos solvers quanto a existência de múltiplas soluções válidas nos tabuleiros de 4 pistas.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Comparação par a par ``tabuleiro $\times$ células diferentes'' entre LTN e LBM com semente 42 (30 instâncias).}
 \label{tab:parapar}
@@ -136,7 +136,7 @@ R: Sim, ambos os solvers apresentam variação entre as três sementes testadas 
 \pergunta{4. Qualidade: quando ambos resolvem, as soluções são igualmente válidas? Quando um falha, o outro também falha no mesmo tabuleiro? Apresente uma matriz de concordância.}
 R: Em todos os 11 tabuleiros resolvidos por ambos os métodos, tanto a solução do LTN quanto a do LBM satisfazem 100\% das 448 cláusulas R1--R4 e todas as pistas R5, sendo igualmente válidas. Quando um solver falha, o outro normalmente resolve o mesmo tabuleiro: apenas 4 das 30 instâncias falharam simultaneamente nos dois métodos, enquanto 10 foram resolvidas apenas pelo LTN e 5 apenas pelo LBM, como mostra a matriz de concordância na Tabela~\ref{tab:concordancia}, indicando forte complementaridade entre diferenciação e amostragem.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Matriz de concordância entre LTN e LBM nas 30 instâncias do benchmark (semente 42).}
 \label{tab:concordancia}
@@ -155,9 +155,9 @@ R: Em todos os 11 tabuleiros resolvidos por ambos os métodos, tanto a solução
 \pergunta{5. Padrão de erro: quando LTN falha, ele tende a violar quais regras (R1, R2, R3 ou R4)? E o LBM? Isso revela algo sobre a natureza de cada mecanismo de raciocínio?}
 R: Somando todas as execuções sem convergência nas três sementes, o LTN acumulou 0 violações em R1, 62 em R2, 56 em R3, 36 em R4 e 0 em R5, enquanto o LBM acumulou 39 violações em R1, 13 em R2, 19 em R3, 1 em R4 e 10 em R5 (Figura~\ref{fig:erros}). Esse contraste expõe diretamente o mecanismo interno de cada solver: no LTN, a projeção $k^* = \arg\max_k \sigma(x[r,c,k])$ força estruturalmente exatamente um dígito por célula (zerando R1) e o termo $\lambda \mathcal{L}_{\text{prefilled}}$ fixa R5, de modo que as falhas decorrem de mínimos locais contínuos nas restrições globais de linha, coluna e bloco (R2--R4). No LBM, como o Simulated Annealing realiza flips individuais em $\{0,1\}^{64}$ sem restrição rígida de \textit{one-hot}, o congelamento térmico frequentemente deixa células com zero ou dois bits ativos, tornando R1 a falha predominante.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.82\linewidth]{figs/fig_padrao_erros.pdf}
+\includegraphics[width=0.70\linewidth]{figs/fig_padrao_erros.pdf}
 \caption{Distribuição acumulada de cláusulas violadas por regra (R1--R5) nas execuções em que LTN ou LBM não convergiram. O gráfico revela que o LTN nunca viola R1 ou R5 e concentra erros em R2--R4, enquanto o LBM viola majoritariamente R1 devido aos flips individuais no espaço booleano.}
 \label{fig:erros}
 \end{figure}
