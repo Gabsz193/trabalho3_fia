@@ -13,6 +13,10 @@
 \usepackage{float}
 
 \sloppy
+\setlength{\parskip}{4pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{0.90}
 \newcommand{\pergunta}[1]{\vspace{2pt}\noindent\textbf{#1}\par\nopagebreak\noindent}
 
 \title{Trabalho 3 --- Raciocínio em NeSy AI}
@@ -83,7 +87,7 @@ Incons. (10) & LTN+MaxSAT (deg/rnd/grd) & 90\% / 100\% / 90\%   & 2,417 / 2,403 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.88\linewidth]{figs/fig_desempenho_dificuldade.pdf}
+\includegraphics[width=0.82\linewidth]{figs/fig_desempenho_dificuldade.pdf}
 \caption{Comparação da taxa de solução e do tempo médio (em escala logarítmica) de LTN e LBM nos três níveis de dificuldade. O gráfico evidencia o compromisso entre os métodos: o LBM é mais de uma ordem de grandeza mais rápido em todos os níveis, enquanto o LTN mantém maior taxa de solução nas instâncias médias e difíceis.}
 \label{fig:desempenho}
 \end{figure}
@@ -92,7 +96,7 @@ No benchmark principal, o reparo MaxSAT elevou tanto o LBM (de 53,3\% para 100\%
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.88\linewidth]{figs/fig_maxsat_reparos.pdf}
+\includegraphics[width=0.82\linewidth]{figs/fig_maxsat_reparos.pdf}
 \caption{Número médio de reparos de pistas executados pelas três heurísticas MaxSAT (\texttt{degree}, \texttt{random} e \texttt{greedy}) no benchmark principal e no conjunto inconsistente. O gráfico mostra que as três heurísticas atingem médias próximas (0,50 a 0,70 reparos no benchmark e 1,50 a 1,70 em instâncias inconsistentes), com leve vantagem de \texttt{random} no LBM ao escapar de simetrias locais.}
 \label{fig:maxsat}
 \end{figure}
@@ -157,7 +161,7 @@ R: Somando todas as execuções sem convergência nas três sementes, o LTN acum
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.70\linewidth]{figs/fig_padrao_erros.pdf}
+\includegraphics[width=0.64\linewidth]{figs/fig_padrao_erros.pdf}
 \caption{Distribuição acumulada de cláusulas violadas por regra (R1--R5) nas execuções em que LTN ou LBM não convergiram. O gráfico revela que o LTN nunca viola R1 ou R5 e concentra erros em R2--R4, enquanto o LBM viola majoritariamente R1 devido aos flips individuais no espaço booleano.}
 \label{fig:erros}
 \end{figure}
