@@ -22,7 +22,6 @@ from src.kb import (
     board_to_assignment,
     build_kb,
     count_violations_by_rule,
-    find_violated_clauses,
     var_id,
 )
 
@@ -60,7 +59,7 @@ def clause_energy(clause: Clause, x: Sequence[float]) -> float:
 
 def lbm_energy(clauses: Sequence[Clause], x: Sequence[float], lam: float = 1.0) -> float:
     """Calcula E_LBM(x) = lambda * sum_i phi_i(x)."""
-    return lam * sum(clause_energy(cl, x) for cl in clauses)
+    return float(lam * sum(clause_energy(cl, x) for cl in clauses))
 
 
 def _clause_violated_bin(lits: Sequence[int], x: np.ndarray) -> int:
@@ -89,10 +88,11 @@ def solve_lbm(
     *,
     seed: Optional[int] = 42,
     max_steps: int = 8000,
-    t_init: float = 3.0,
-    t_min: float = 0.05,
+    t_init: float = 2.5,
+    t_min: float = 0.08,
     lam: float = 1.0,
-    prefilled_weight: float = 2.0,
+    prefilled_weight: float = 5.0,
+    reheat_every: int = 2500,
     log_every: int = 500,
 ) -> LBMResult:
     """Resolve um tabuleiro 4x4 por amostragem via Simulated Annealing (Metropolis-Hastings)."""
@@ -107,8 +107,7 @@ def solve_lbm(
     )
     incident = _build_var_to_clauses(kb)
 
-    # Inicialização estocástica no espaço booleano {0, 1}^64 (1 bit aleatório por célula,
-    # respeitando inicialmente pistas se presentes para acelerar a amostragem)
+    # Inicialização estocástica no espaço booleano {0, 1}^64
     x = np.zeros(64, dtype=np.int8)
     for r in range(4):
         for c in range(4):
@@ -129,14 +128,15 @@ def solve_lbm(
     best_energy = current_energy
     best_viols = current_total_viols
 
-    cooling_rate = (t_min / t_init) ** (1.0 / max(1, max_steps))
+    cycle_len = min(reheat_every, max_steps) if reheat_every > 0 else max_steps
+    cooling_rate = (t_min / t_init) ** (1.0 / max(1, cycle_len))
     temp = t_init
 
     trace: List[Dict[str, float]] = [
         {
             "step": 0.0,
-            "temp": round(temp, 4),
-            "energy": round(current_energy, 4),
+            "temp": round(float(temp), 4),
+            "energy": round(float(current_energy), 4),
             "violations": float(current_total_viols),
         }
     ]
@@ -161,7 +161,7 @@ def solve_lbm(
             if new_v != old_v:
                 diff = new_v - old_v
                 delta_v += diff
-                delta_e += diff * weights[ci]
+                delta_e += diff * float(weights[ci])
                 new_states.append((ci, new_v))
 
         # Critério de aceitação Metropolis-Hastings
@@ -178,17 +178,20 @@ def solve_lbm(
                 best_energy = current_energy
                 best_x = x.copy()
         else:
-            # Rejeita proposta
             x[var_idx] ^= 1
 
-        temp = max(t_min, temp * cooling_rate)
+        # Resfriamento geométrico com reaquecimento periódico para escapar de mínimos locais
+        if reheat_every > 0 and step % reheat_every == 0:
+            temp = t_init * 0.75
+        else:
+            temp = max(t_min, temp * cooling_rate)
 
         if step % log_every == 0 or current_total_viols == 0 or step == max_steps:
             trace.append(
                 {
                     "step": float(step),
-                    "temp": round(temp, 4),
-                    "energy": round(current_energy, 4),
+                    "temp": round(float(temp), 4),
+                    "energy": round(float(current_energy), 4),
                     "violations": float(current_total_viols),
                 }
             )
@@ -198,16 +201,13 @@ def solve_lbm(
 
     elapsed = time.perf_counter() - t0
     best_board = assignment_to_board(best_x)
-    # Avalia violações sobre o vetor booleano best_x (captura inclusive violações de R1!)
     viols_by_rule_x = count_violations_by_rule(kb, best_x)
     total_viols_x = sum(viols_by_rule_x.values())
 
-    # Se best_x já satisfaz tudo (total_viols_x == 0), o tabuleiro decodificado também é válido
     if total_viols_x == 0:
         viols_by_rule = viols_by_rule_x
         total_viols = 0
     else:
-        # Verifica também o tabuleiro decodificado por argmax caso best_x tenha violado R1
         viols_by_rule_b = count_violations_by_rule(kb, best_board)
         if sum(viols_by_rule_b.values()) == 0:
             viols_by_rule = viols_by_rule_b
@@ -225,7 +225,7 @@ def solve_lbm(
         violations_by_rule=viols_by_rule,
         iterations=steps_run,
         elapsed_time=elapsed,
-        final_energy=float(lbm_energy(kb, best_x, lam=lam)),
+        final_energy=lbm_energy(kb, best_x, lam=lam),
         trace=trace,
     )
 
