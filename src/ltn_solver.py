@@ -235,7 +235,3 @@ def solve_ltn(
         final_sat=final_sat,
         trace=trace,
     )
-
-
-# TODO: Integrar solve_ltn com o laço de reparo MaxSAT (Etapa 4).
-# TODO: Comparar diretamente solve_ltn e solve_lbm com mesma semente (Etapa 5).

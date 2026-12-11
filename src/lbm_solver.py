@@ -247,7 +247,3 @@ def sample_lbm_solutions(
                 seen.add(key)
                 unique_solutions.append(res.board)
     return unique_solutions
-
-
-# TODO: Integrar solve_lbm com o laço de reparo MaxSAT (Etapa 4).
-# TODO: Executar comparação direta par a par entre LTN e LBM (Etapa 5).

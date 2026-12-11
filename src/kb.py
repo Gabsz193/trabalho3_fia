@@ -206,8 +206,3 @@ def is_valid_solution(
     """Retorna True se o tabuleiro satisfaz todas as cláusulas da KB."""
     kb = build_kb(initial_board)
     return len(find_violated_clauses(kb, solution)) == 0
-
-
-# TODO: Integrar esta KB diretamente na função de perda fuzzy do solver LTN (Etapa 2).
-# TODO: Reutilizar as cláusulas CNF na função de energia estendida do LBM (Etapa 3).
-# TODO: Utilizar find_violated_clauses e mapeamento de células no laço MaxSAT (Etapa 4).

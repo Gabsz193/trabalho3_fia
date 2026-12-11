@@ -254,6 +254,3 @@ def solve_with_maxsat(
         reset_cells=reset_cells,
         repair_trace=repair_trace,
     )
-
-
-# TODO: Integrar solve_with_maxsat ao protocolo experimental e geração de rastros (Etapa 5).
