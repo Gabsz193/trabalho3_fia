@@ -55,9 +55,29 @@ def _all_valid_4x4_solutions() -> List[np.ndarray]:
     return solutions
 
 
+def _is_partial_board_consistent(grid: np.ndarray) -> bool:
+    """Verifica se as pistas já preenchidas não conflitam entre si."""
+    for r in range(4):
+        vals = [int(v) for v in grid[r, :] if v != 0]
+        if len(vals) != len(set(vals)):
+            return False
+    for c in range(4):
+        vals = [int(v) for v in grid[:, c] if v != 0]
+        if len(vals) != len(set(vals)):
+            return False
+    for br in (0, 2):
+        for bc in (0, 2):
+            vals = [int(v) for v in grid[br : br + 2, bc : bc + 2].flatten() if v != 0]
+            if len(vals) != len(set(vals)):
+                return False
+    return True
+
+
 def count_solutions(board: np.ndarray, limit: int = 2) -> int:
     """Conta quantas soluções válidas um tabuleiro 4x4 possui (até `limit`)."""
     grid = np.asarray(board, dtype=int).copy()
+    if not _is_partial_board_consistent(grid):
+        return 0
     found = 0
 
     def can_place(r: int, c: int, val: int) -> bool:
