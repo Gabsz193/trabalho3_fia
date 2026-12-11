@@ -29,9 +29,10 @@ SEEDS_STABILITY = [42, 123, 999]
 PRIMARY_SEED = 42
 
 LTN_CFG = {
-    "max_epochs": 350,
-    "lr": 0.10,
-    "lambda_prefilled": 2.0,
+    "max_epochs": 250,
+    "lr": 0.05,
+    "lambda_prefilled": 5.0,
+    "p_forall": 4,
     "check_every": 10,
     "log_every": 50,
 }
