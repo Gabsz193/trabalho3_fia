@@ -65,8 +65,9 @@ def generate_plots(results_path: Path, out_dir: Path) -> None:
     ax2.set_xticks(x)
     ax2.set_xticklabels(diff_labels)
     ax2.set_yscale("log")
+    ax2.set_ylim(0.004, 3.0)
     ax2.grid(axis="y", linestyle="--", alpha=0.35)
-    ax2.legend(frameon=False, loc="upper left")
+    ax2.legend(frameon=False, loc="upper right", ncol=2)
 
     fig.tight_layout()
     fig.savefig(out_dir / "fig_desempenho_dificuldade.pdf", bbox_inches="tight")

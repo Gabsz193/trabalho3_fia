@@ -1,0 +1,175 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabela}
+\renewcommand{\refname}{Referências}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{float}
+
+\sloppy
+\newcommand{\pergunta}[1]{\vspace{4pt}\noindent\textbf{#1}\par\nopagebreak\vspace{1pt}\noindent}
+
+\title{Trabalho 3 --- Raciocínio em NeSy AI}
+
+\author{
+  Luiz Gabriel Antunes Sena\inst{1},
+  Bruna Brasil\inst{1},
+  Jamily Oliveira\inst{1},
+  Roberta Brasil\inst{1}
+}
+
+\address{
+  Instituto de Computação (ICOMP) -- Universidade Federal do Amazonas (UFAM)\\
+  Manaus -- AM -- Brasil
+  \email{luiz.sena@icomp.ufam.edu.br, bruna.brasil@icomp.ufam.edu.br}\\
+  \email{jamily.oliveira@icomp.ufam.edu.br, roberta.brasil@icomp.ufam.edu.br}
+}
+
+\begin{document}
+
+\maketitle
+
+\section{Introdução e Base de Conhecimento}
+
+Este relatório apresenta a implementação e a comparação experimental de três mecanismos de raciocínio neuro-simbólico aplicados ao Sudoku $4\times 4$ sobre uma mesma base de conhecimento proposicional (KB): Logic Tensor Networks (LTN) \cite{badreddine2022ltn}, Logical Boltzmann Machines (LBM) \cite{tran2026lbm} e reparo simbólico via MaxSAT \cite{orvalho2026maxsat}.
+
+A entrada é um tabuleiro parcial $T \in \{0,1,2,3,4\}^{4\times 4}$, onde $0$ indica célula vazia. O domínio utiliza 64 variáveis booleanas $x_{r,c,k}$ para $(r,c,k) \in \{1..4\}^3$, representando que a célula $(r,c)$ contém o dígito $k$. A KB em Forma Normal Conjuntiva (CNF) codifica cinco conjuntos de regras: R1 garante exatamente um dígito por célula; R2 garante cada dígito uma vez por linha; R3 garante cada dígito uma vez por coluna; R4 garante cada dígito uma vez por bloco $2\times 2$; e R5 adiciona uma cláusula unitária $x_{r,c,k^*}$ para cada pista inicial $T_{r,c} = k^* \neq 0$. Cada regra estrutural (R1--R4) gera $16 \times (1 + \binom{4}{2}) = 112$ cláusulas, somando exatamente 448 cláusulas rígidas, acrescidas de $|R5|$ cláusulas unitárias.
+
+\section{Implementação dos Solvers}
+
+\subsection{LTN (Raciocínio por Diferenciação)}
+
+O solver LTN foi implementado em PyTorch com \texttt{LTNtorch}. O predicado $x(r,c,k)$ é parametrizado por um tensor treinável de logits em $\mathbb{R}^{4\times 4\times 4}$ transformado em graus de verdade em $[0,1]$ via função sigmoide. As regras R1--R4 são traduzidas com conectivos da lógica fuzzy de produto (\texttt{NotStandard}, \texttt{AndProd}, \texttt{ImpliesReichenbach}), quantificador existencial \texttt{AggregPMean} ($p=2$) e quantificador universal \texttt{AggregPMeanError} ($p=4$). O treinamento usa otimizador Adam ($\text{lr}=0{,}05$, até 250 épocas) minimizando $\mathcal{L} = 1 - \text{SatAgg}(R_1, R_2, R_3, R_4) + \lambda \mathcal{L}_{\text{prefilled}}$, com $\lambda = 5{,}0$. A solução discreta é decodificada por $k^* = \arg\max_k \sigma(x[r,c,k])$. A escolha de $p=4$ no quantificador universal foi fundamental para evitar a diluição do gradiente de poucas cláusulas violadas entre as 448 restrições.
+
+\subsection{LBM (Raciocínio por Amostragem)}
+
+O solver LBM traduz cada cláusula $C_i$ da KB em um potencial de violação $\phi_i(\mathbf{x}) = \prod_{\ell \in C_i}(1 - \text{val}_{\mathbf{x}}(\ell)) \ge 0$, compondo a energia estendida $E_{\text{LBM}}(\mathbf{x}) = \lambda \sum_i \phi_i(\mathbf{x})$ \cite{tran2026lbm,hinton2002poe}, com peso relativo $5{,}0$ para as pistas R5. A inferência amostra configurações da distribuição $p(\mathbf{x}) \propto e^{-E_{\text{LBM}}(\mathbf{x})/T}$ via Simulated Annealing (Metropolis-Hastings) sobre flips de variáveis individuais em $\{0,1\}^{64}$, com atualização incremental de $\Delta E$, até 6.000 passos, resfriamento geométrico de $T_{\text{init}}=2{,}5$ até $T_{\text{min}}=0{,}08$ e reaquecimento periódico a cada 2.000 passos para escapar de mínimos locais.
+
+\subsection{MaxSAT Repair (Raciocínio Simbólico sobre a KB)}
+
+Quando LTN ou LBM encerram com $v > 0$ violações, o laço MaxSAT trata R1--R4 como cláusulas rígidas e R5 como cláusulas relaxáveis. A cada iteração, identificam-se as cláusulas violadas e uma heurística escolhe uma pista para resetar ($T'[r][c] := 0$), re-invocando o solver até $v=0$ ou atingir \texttt{max\_iter}. Foram implementadas as três heurísticas obrigatórias: \texttt{degree}, que escolhe a pista presente em mais cláusulas violadas \cite{morris1993breakout,dechter2003constraint}; \texttt{random}, que escolhe aleatoriamente entre as candidatas violadas \cite{selman1994noise}; e \texttt{greedy}, que testa o reset de cada candidata e escolhe a que mais reduz as violações restantes \cite{cai2020satlike}.
+
+\section{Protocolo Experimental e Resultados Gerais}
+
+O benchmark compreende 30 instâncias distribuídas igualmente em três níveis de dificuldade: 10 fáceis (10 pistas, solução única), 10 médias (7 pistas, solução única) e 10 difíceis (4 pistas, subdeterminadas). Adicionalmente, foram geradas 10 instâncias inconsistentes (com uma pista conflitante em R5) para avaliar o reparo MaxSAT em cenários insatisfatíveis. Os resultados consolidados aparecem na Tabela~\ref{tab:geral} e na Figura~\ref{fig:desempenho}.
+
+\begin{table}[H]
+\centering
+\caption{Desempenho médio de LTN e LBM no benchmark (30 instâncias, semente 42) e impacto do reparo MaxSAT.}
+\label{tab:geral}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Conjunto} & \textbf{Método} & \textbf{Taxa Sol.} & \textbf{Tempo (s)} & \textbf{Iterações} & \textbf{Viol. / Rep.} \\
+\midrule
+Fácil (10)   & LTN / LBM & 90\% / 100\% & 0,532 / 0,009 & 75,0 / 1366,5  & 0,60 / 0,00 \\
+Médio (10)   & LTN / LBM & 60\% / 30\%  & 0,723 / 0,029 & 132,0 / 4606,1 & 2,00 / 1,40 \\
+Difícil (10) & LTN / LBM & 60\% / 30\%  & 0,735 / 0,034 & 144,0 / 5263,6 & 2,40 / 2,50 \\
+\textbf{Geral (30)} & \textbf{LTN / LBM} & \textbf{70\% / 53,3\%} & \textbf{0,663 / 0,024} & \textbf{117,0 / 3745,4} & \textbf{1,67 / 1,30} \\
+\midrule
+Bench. (30) & LBM+MaxSAT (deg/rnd/grd) & 100\% / 100\% / 100\% & 0,040 / 0,039 / 0,044 & 6065 / 5716 / 6065 & 0,70 / 0,63 / 0,70 rep. \\
+Bench. (30) & LTN+MaxSAT (deg/rnd/grd) & 100\% / 100\% / 100\% & 1,030 / 1,037 / 1,036 & 187 / 187 / 187    & 0,50 / 0,50 / 0,50 rep. \\
+Incons. (10) & LBM+MaxSAT (deg/rnd/grd) & 100\% / 100\% / 100\% & 0,080 / 0,073 / 0,079 & 12263 / 11157 / 11615 & 1,70 / 1,50 / 1,60 rep. \\
+Incons. (10) & LTN+MaxSAT (deg/rnd/grd) & 90\% / 100\% / 90\%   & 2,417 / 2,403 / 2,400 & 445 / 447 / 445    & 1,50 / 1,60 / 1,50 rep. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig_desempenho_dificuldade.pdf}
+\caption{Comparação da taxa de solução e do tempo médio (em escala logarítmica) de LTN e LBM nos três níveis de dificuldade. O gráfico evidencia o compromisso entre os métodos: o LBM é mais de uma ordem de grandeza mais rápido em todos os níveis, enquanto o LTN mantém maior taxa de solução nas instâncias médias e difíceis.}
+\label{fig:desempenho}
+\end{figure}
+
+No benchmark principal, o reparo MaxSAT elevou tanto o LBM (de 53,3\% para 100\%) quanto o LTN (de 70,0\% para 100\%) em todas as três heurísticas, conforme ilustrado na Figura~\ref{fig:maxsat}. Nas 10 instâncias inconsistentes, onde nenhuma solução existe sem relaxar pistas, o laço LBM+MaxSAT resolveu 100\% dos casos em menos de 0,08~s por tabuleiro, enquanto LTN+MaxSAT atingiu 100\% com \texttt{random} e 90\% com \texttt{degree} e \texttt{greedy} dentro do teto de 4 iterações.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figs/fig_maxsat_reparos.pdf}
+\caption{Número médio de reparos de pistas executados pelas três heurísticas MaxSAT (\texttt{degree}, \texttt{random} e \texttt{greedy}) no benchmark principal e no conjunto inconsistente. O gráfico mostra que as três heurísticas atingem médias próximas (0,50 a 0,70 reparos no benchmark e 1,50 a 1,70 em instâncias inconsistentes), com leve vantagem de \texttt{random} no LBM ao escapar de simetrias locais.}
+\label{fig:maxsat}
+\end{figure}
+
+\section{Respostas às Perguntas do Trabalho (Seção 3.1 e Caráter Generativo)}
+
+Esta seção responde diretamente às cinco perguntas obrigatórias da comparação par a par entre LTN e LBM (Seção 3.1 do enunciado), executados com a mesma semente aleatória (\texttt{seed=42}) nos 30 tabuleiros, bem como à explicação sobre a natureza generativa do LBM.
+
+\pergunta{1. Solução idêntica? Para cada tabuleiro, LTN e LBM chegaram ao mesmo tabuleiro final? Se não, quantas células diferem? Apresente uma tabela ``tabuleiro $\times$ células diferentes''.}
+R: Os dois métodos chegaram exatamente ao mesmo tabuleiro final em 11 das 30 instâncias avaliadas com semente 42, sendo 9 no nível fácil, 2 no médio e 0 no difícil, conforme detalhado na Tabela~\ref{tab:parapar}. A distância média cresce conforme o número de pistas diminui, passando de 0,3 células diferentes no nível fácil para 3,5 no médio e 7,6 no difícil. No nível fácil, ambos convergem para a única solução válida em 9 dos 10 tabuleiros (divergindo apenas em \texttt{facil\_04}, onde o LTN falhou); já nos níveis médio e difícil, as diferenças refletem tanto falhas parciais de um dos solvers quanto a existência de múltiplas soluções válidas nos tabuleiros de 4 pistas.
+
+\begin{table}[H]
+\centering
+\caption{Comparação par a par ``tabuleiro $\times$ células diferentes'' entre LTN e LBM com semente 42 (30 instâncias).}
+\label{tab:parapar}
+\small
+\begin{tabular}{@{}lc|lc|lc@{}}
+\toprule
+\textbf{Tabuleiro (Fácil)} & \textbf{Dif.} & \textbf{Tabuleiro (Médio)} & \textbf{Dif.} & \textbf{Tabuleiro (Difícil)} & \textbf{Dif.} \\
+\midrule
+\texttt{facil\_01} & 0 & \texttt{medio\_01} & 0 & \texttt{dificil\_01} & 10 \\
+\texttt{facil\_02} & 0 & \texttt{medio\_02} & 2 & \texttt{dificil\_02} & 5 \\
+\texttt{facil\_03} & 0 & \texttt{medio\_03} & 4 & \texttt{dificil\_03} & 12 \\
+\texttt{facil\_04} & 3 & \texttt{medio\_04} & 8 & \texttt{dificil\_04} & 8 \\
+\texttt{facil\_05} & 0 & \texttt{medio\_05} & 3 & \texttt{dificil\_05} & 10 \\
+\texttt{facil\_06} & 0 & \texttt{medio\_06} & 0 & \texttt{dificil\_06} & 4 \\
+\texttt{facil\_07} & 0 & \texttt{medio\_07} & 4 & \texttt{dificil\_07} & 7 \\
+\texttt{facil\_08} & 0 & \texttt{medio\_08} & 5 & \texttt{dificil\_08} & 9 \\
+\texttt{facil\_09} & 0 & \texttt{medio\_09} & 4 & \texttt{dificil\_09} & 4 \\
+\texttt{facil\_10} & 0 & \texttt{medio\_10} & 5 & \texttt{dificil\_10} & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pergunta{2. Qual convergiu primeiro? Em média, qual método levou menos tempo? Isso muda com a dificuldade (fácil/médio/difícil)?}
+R: O LBM convergiu primeiro em tempo de execução em todas as dificuldades, levando em média 0,0242~s nos 30 tabuleiros contra 0,6635~s do LTN, o que representa uma vantagem média de 27,4 vezes. Essa ordem não muda com a dificuldade: no fácil o LBM gastou 0,0093~s contra 0,5316~s do LTN, no médio 0,0293~s contra 0,7234~s e no difícil 0,0340~s contra 0,7354~s. O custo por iteração explica a diferença, pois o LBM atualiza apenas as cláusulas incidentes a uma variável booleana por passo, ao passo que cada época do LTN reconstrói e diferencia todo o grafo fuzzy de quantificadores em PyTorch.
+
+\pergunta{3. Estabilidade: rodando 3 vezes com sementes diferentes, as soluções do LTN variam? E as do LBM? Reporte a variância do tempo e do número de violações residuais.}
+R: Sim, ambos os solvers apresentam variação entre as três sementes testadas (42, 123 e 999): o LTN alterou o tabuleiro final em 20 dos 30 tabuleiros e o LBM em 18 dos 30. No LTN, a variância média intra-instância do tempo foi de 0,14599~s$^2$ (variância global de 0,24331~s$^2$) e a variância média das violações residuais foi de 4,6519 (global de 7,6943), refletindo a forte diferença entre execuções que convergem em poucas dezenas de épocas (~0,25~s) e execuções presas em mínimos locais até o limite de 250 épocas (~1,35~s). No LBM, tanto a variância média intra-instância de tempo (0,00010~s$^2$, global de 0,00019~s$^2$) quanto a variância média de violações residuais (1,3926, global de 2,5032) foram substancialmente menores.
+
+\pergunta{4. Qualidade: quando ambos resolvem, as soluções são igualmente válidas? Quando um falha, o outro também falha no mesmo tabuleiro? Apresente uma matriz de concordância.}
+R: Em todos os 11 tabuleiros resolvidos por ambos os métodos, tanto a solução do LTN quanto a do LBM satisfazem 100\% das 448 cláusulas R1--R4 e todas as pistas R5, sendo igualmente válidas. Quando um solver falha, o outro normalmente resolve o mesmo tabuleiro: apenas 4 das 30 instâncias falharam simultaneamente nos dois métodos, enquanto 10 foram resolvidas apenas pelo LTN e 5 apenas pelo LBM, como mostra a matriz de concordância na Tabela~\ref{tab:concordancia}, indicando forte complementaridade entre diferenciação e amostragem.
+
+\begin{table}[H]
+\centering
+\caption{Matriz de concordância entre LTN e LBM nas 30 instâncias do benchmark (semente 42).}
+\label{tab:concordancia}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{LBM Resolveu} & \textbf{LBM Falhou} & \textbf{Total} \\
+\midrule
+\textbf{LTN Resolveu} & 11 & 10 & 21 \\
+\textbf{LTN Falhou}   & 5  & 4  & 9 \\
+\textbf{Total}        & 16 & 14 & 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pergunta{5. Padrão de erro: quando LTN falha, ele tende a violar quais regras (R1, R2, R3 ou R4)? E o LBM? Isso revela algo sobre a natureza de cada mecanismo de raciocínio?}
+R: Somando todas as execuções sem convergência nas três sementes, o LTN acumulou 0 violações em R1, 62 em R2, 56 em R3, 36 em R4 e 0 em R5, enquanto o LBM acumulou 39 violações em R1, 13 em R2, 19 em R3, 1 em R4 e 10 em R5 (Figura~\ref{fig:erros}). Esse contraste expõe diretamente o mecanismo interno de cada solver: no LTN, a projeção $k^* = \arg\max_k \sigma(x[r,c,k])$ força estruturalmente exatamente um dígito por célula (zerando R1) e o termo $\lambda \mathcal{L}_{\text{prefilled}}$ fixa R5, de modo que as falhas decorrem de mínimos locais contínuos nas restrições globais de linha, coluna e bloco (R2--R4). No LBM, como o Simulated Annealing realiza flips individuais em $\{0,1\}^{64}$ sem restrição rígida de \textit{one-hot}, o congelamento térmico frequentemente deixa células com zero ou dois bits ativos, tornando R1 a falha predominante.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{figs/fig_padrao_erros.pdf}
+\caption{Distribuição acumulada de cláusulas violadas por regra (R1--R5) nas execuções em que LTN ou LBM não convergiram. O gráfico revela que o LTN nunca viola R1 ou R5 e concentra erros em R2--R4, enquanto o LBM viola majoritariamente R1 devido aos flips individuais no espaço booleano.}
+\label{fig:erros}
+\end{figure}
+
+\pergunta{6. Por que o LBM é um modelo generativo?}
+R: O LBM é generativo porque estende a função de energia de uma Máquina de Boltzmann Restrita incorporando os termos lógicos $\phi_i(\mathbf{x})$ diretamente na distribuição conjunta $p(\mathbf{x}) \propto e^{-E_{\text{LBM}}(\mathbf{x})/T}$, concentrando a massa de probabilidade sobre todas as configurações que satisfazem a KB (onde $E_{\text{LBM}}(\mathbf{x}) = 0$). Assim, inferir não significa produzir uma única saída determinística, mas amostrar configurações válidas diretamente dessa distribuição. Empiricamente, ao amostrar 15 vezes com sementes distintas sobre um tabuleiro subdeterminado contendo apenas a pista $T_{1,1}=1$, o LBM gerou 10 soluções válidas distintas, todas com energia zero frente às 448 cláusulas R1--R4 e à pista inicial.
+
+\section{Conclusão}
+
+Os experimentos confirmam que LTN, LBM e MaxSAT exercem papéis complementares no raciocínio neuro-simbólico. O LTN atingiu maior taxa de solução isolada em instâncias médias e difíceis (60\% contra 30\% do LBM), mas com custo computacional 27,4 vezes maior e falhas concentradas em R2--R4. O LBM destacou-se pela rapidez (24~ms em média), estabilidade temporal e capacidade generativa comprovada em tabuleiros subdeterminados, embora mais sujeito a violações locais de R1 sob resfriamento rápido. A integração com o laço simbólico MaxSAT eliminou as falhas residuais de ambos os solvers no benchmark principal (100\% de convergência nas três heurísticas) e viabilizou o reparo automático de tabuleiros inconsistentes, demonstrando o ganho prático de combinar otimização contínua ou amostragem probabilística com diagnóstico simbólico de cláusulas violadas.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}
