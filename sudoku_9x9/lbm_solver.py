@@ -113,11 +113,11 @@ class LogicalBoltzmannMachine:
     def sample(
         self,
         x_init: np.ndarray,
-        n_steps: int = 80_000,
-        tau_init: float = 3.5,
+        n_steps: int = 150_000,
+        tau_init: float = 2.0,
         tau_final: float = 0.05,
         rng=None,
-        log_every: int = 10_000,
+        log_every: int = 25_000,
     ) -> Tuple[np.ndarray, float, List[Tuple[int, float, int]]]:
         """Simulated Annealing com Metropolis-Hastings e atualização O(1) via sat_count."""
         gen = _ensure_rng(rng)
@@ -202,10 +202,10 @@ class LogicalBoltzmannMachine:
     def solve(
         self,
         board: Sequence[Sequence[int]],
-        n_restarts: int = 2,
-        n_steps: int = 80_000,
+        n_restarts: int = 3,
+        n_steps: int = 150_000,
         seed: int = 0,
-        tau_init: float = 3.5,
+        tau_init: float = 2.0,
         tau_final: float = 0.05,
         noise: float = 0.02,
     ) -> dict:
