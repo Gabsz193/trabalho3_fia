@@ -7,166 +7,217 @@
       999
     ],
     "ltn": {
-      "max_epochs": 250,
+      "max_iter": 250,
       "lr": 0.05,
-      "lambda_prefilled": 5.0,
-      "p_forall": 4,
+      "lambda_prefilled": 10.0,
       "check_every": 10,
       "log_every": 50
     },
     "lbm": {
-      "max_steps": 6000,
-      "t_init": 2.5,
-      "t_min": 0.08,
-      "lam": 1.0,
-      "prefilled_weight": 5.0,
-      "reheat_every": 2000,
-      "log_every": 1000
+      "n_restarts": 2,
+      "n_steps": 12000,
+      "tau_init": 5.0,
+      "tau_final": 0.05,
+      "noise": 0.1
     }
   },
   "summary": {
     "by_difficulty": {
-      "facil": {
+      "easy": {
         "ltn": {
-          "solve_rate": 0.9,
-          "avg_time": 0.53159,
-          "avg_iterations": 75.0,
-          "avg_violations": 0.6
+          "solve_rate": 1.0,
+          "solved_count": 10,
+          "avg_time": 0.2742,
+          "avg_iterations": 55.0,
+          "avg_violations": 0.0
+        },
+        "ltn_maxsat_degree": {
+          "solve_rate": 1.0,
+          "solved_count": 10,
+          "avg_time": 0.2742,
+          "avg_iterations": 55.0,
+          "avg_violations": 0.0,
+          "avg_repairs": 0.0
         },
         "lbm": {
           "solve_rate": 1.0,
-          "avg_time": 0.00932,
-          "avg_iterations": 1366.5,
+          "solved_count": 10,
+          "avg_time": 0.02434,
+          "avg_iterations": 4484.7,
           "avg_violations": 0.0
         },
+        "lbm_maxsat_degree": {
+          "solve_rate": 1.0,
+          "solved_count": 10,
+          "avg_time": 0.02434,
+          "avg_iterations": 4484.7,
+          "avg_violations": 0.0,
+          "avg_repairs": 0.0
+        },
+        "exact_match_count": 10,
+        "avg_diff_cells": 0.0
+      },
+      "medium": {
+        "ltn": {
+          "solve_rate": 1.0,
+          "solved_count": 10,
+          "avg_time": 0.25904,
+          "avg_iterations": 64.0,
+          "avg_violations": 0.0
+        },
+        "ltn_maxsat_degree": {
+          "solve_rate": 1.0,
+          "solved_count": 10,
+          "avg_time": 0.25904,
+          "avg_iterations": 64.0,
+          "avg_violations": 0.0,
+          "avg_repairs": 0.0
+        },
+        "lbm": {
+          "solve_rate": 0.9,
+          "solved_count": 9,
+          "avg_time": 0.04994,
+          "avg_iterations": 9260.0,
+          "avg_violations": 0.4
+        },
+        "lbm_maxsat_degree": {
+          "solve_rate": 1.0,
+          "solved_count": 10,
+          "avg_time": 0.05965,
+          "avg_iterations": 11053.1,
+          "avg_violations": 0.0,
+          "avg_repairs": 0.1
+        },
         "exact_match_count": 9,
-        "avg_diff_cells": 0.3
+        "avg_diff_cells": 0.1
       },
-      "medio": {
+      "hard": {
         "ltn": {
-          "solve_rate": 0.6,
-          "avg_time": 0.7234,
-          "avg_iterations": 132.0,
-          "avg_violations": 2.0
+          "solve_rate": 1.0,
+          "solved_count": 10,
+          "avg_time": 0.51751,
+          "avg_iterations": 126.0,
+          "avg_violations": 0.0
+        },
+        "ltn_maxsat_degree": {
+          "solve_rate": 1.0,
+          "solved_count": 10,
+          "avg_time": 0.51751,
+          "avg_iterations": 126.0,
+          "avg_violations": 0.0,
+          "avg_repairs": 0.0
         },
         "lbm": {
-          "solve_rate": 0.3,
-          "avg_time": 0.02932,
-          "avg_iterations": 4606.1,
-          "avg_violations": 1.4
+          "solve_rate": 0.8,
+          "solved_count": 8,
+          "avg_time": 0.0665,
+          "avg_iterations": 12265.2,
+          "avg_violations": 0.2
         },
-        "exact_match_count": 2,
-        "avg_diff_cells": 3.5
-      },
-      "dificil": {
-        "ltn": {
-          "solve_rate": 0.6,
-          "avg_time": 0.73538,
-          "avg_iterations": 144.0,
-          "avg_violations": 2.4
-        },
-        "lbm": {
-          "solve_rate": 0.3,
-          "avg_time": 0.03402,
-          "avg_iterations": 5263.6,
-          "avg_violations": 2.5
+        "lbm_maxsat_degree": {
+          "solve_rate": 1.0,
+          "solved_count": 10,
+          "avg_time": 0.08586,
+          "avg_iterations": 15644.2,
+          "avg_violations": 0.0,
+          "avg_repairs": 0.3
         },
         "exact_match_count": 0,
-        "avg_diff_cells": 7.6
+        "avg_diff_cells": 5.8
       }
     },
     "overall": {
       "ltn": {
-        "solve_rate": 0.7,
-        "avg_time": 0.66346,
-        "avg_iterations": 117.0,
-        "avg_violations": 1.667,
-        "stability_varied_instances": 20,
-        "stability_mean_time_var": 0.14599,
-        "stability_global_time_var": 0.243312,
-        "stability_mean_viol_var": 4.6519,
-        "stability_global_viol_var": 7.6943
+        "solve_rate": 1.0,
+        "avg_time": 0.35025,
+        "avg_iterations": 81.67,
+        "avg_violations": 0.0,
+        "stability_varied_instances": 8,
+        "stability_mean_time_var": 0.011607,
+        "stability_global_time_var": 0.043156,
+        "stability_mean_viol_var": 0.5037,
+        "stability_global_viol_var": 0.7314
       },
       "lbm": {
-        "solve_rate": 0.5333,
-        "avg_time": 0.02422,
-        "avg_iterations": 3745.4,
-        "avg_violations": 1.3,
-        "stability_varied_instances": 18,
-        "stability_mean_time_var": 0.000103,
-        "stability_global_time_var": 0.000186,
-        "stability_mean_viol_var": 1.3926,
-        "stability_global_viol_var": 2.5032
+        "solve_rate": 0.9,
+        "avg_time": 0.04693,
+        "avg_iterations": 8669.97,
+        "avg_violations": 0.2,
+        "stability_varied_instances": 15,
+        "stability_mean_time_var": 0.000892,
+        "stability_global_time_var": 0.001723,
+        "stability_mean_viol_var": 1.1037,
+        "stability_global_viol_var": 1.5147
       }
     },
     "concordance": {
-      "both_solved": 11,
-      "only_ltn": 10,
-      "only_lbm": 5,
-      "both_failed": 4,
-      "both_valid_when_both_solved": 11
+      "both_solved": 27,
+      "only_ltn": 3,
+      "only_lbm": 0,
+      "both_failed": 0,
+      "both_valid_when_both_solved": 27
     },
     "error_rules": {
       "ltn": {
         "R1": 0,
-        "R2": 62,
-        "R3": 56,
-        "R4": 36,
+        "R2": 2,
+        "R3": 10,
+        "R4": 2,
         "R5": 0
       },
       "lbm": {
-        "R1": 39,
+        "R1": 15,
         "R2": 13,
-        "R3": 19,
+        "R3": 5,
         "R4": 1,
-        "R5": 10
+        "R5": 7
       }
     },
     "maxsat_benchmark": {
       "lbm": {
         "degree": {
           "solve_rate": 1.0,
-          "avg_time": 0.04022,
-          "avg_iterations": 6064.87,
+          "avg_time": 0.05662,
+          "avg_iterations": 10394.0,
           "avg_violations": 0.0,
-          "avg_repairs": 0.7
+          "avg_repairs": 0.133
         },
         "random": {
           "solve_rate": 1.0,
-          "avg_time": 0.03933,
-          "avg_iterations": 5715.9,
+          "avg_time": 0.05245,
+          "avg_iterations": 9633.3,
           "avg_violations": 0.0,
-          "avg_repairs": 0.633
+          "avg_repairs": 0.1
         },
         "greedy": {
           "solve_rate": 1.0,
-          "avg_time": 0.04443,
-          "avg_iterations": 6064.87,
+          "avg_time": 0.05657,
+          "avg_iterations": 10394.0,
           "avg_violations": 0.0,
-          "avg_repairs": 0.7
+          "avg_repairs": 0.133
         }
       },
       "ltn": {
         "degree": {
           "solve_rate": 1.0,
-          "avg_time": 1.03048,
-          "avg_iterations": 186.67,
+          "avg_time": 0.35025,
+          "avg_iterations": 81.67,
           "avg_violations": 0.0,
-          "avg_repairs": 0.5
+          "avg_repairs": 0.0
         },
         "random": {
           "solve_rate": 1.0,
-          "avg_time": 1.03733,
-          "avg_iterations": 187.0,
+          "avg_time": 0.35025,
+          "avg_iterations": 81.67,
           "avg_violations": 0.0,
-          "avg_repairs": 0.5
+          "avg_repairs": 0.0
         },
         "greedy": {
           "solve_rate": 1.0,
-          "avg_time": 1.03621,
-          "avg_iterations": 186.67,
+          "avg_time": 0.35025,
+          "avg_iterations": 81.67,
           "avg_violations": 0.0,
-          "avg_repairs": 0.5
+          "avg_repairs": 0.0
         }
       }
     },
@@ -174,47 +225,47 @@
       "lbm": {
         "degree": {
           "solve_rate": 1.0,
-          "avg_time": 0.08038,
-          "avg_iterations": 12263.0,
+          "avg_time": 0.18865,
+          "avg_iterations": 34756.6,
           "avg_violations": 0.0,
-          "avg_repairs": 1.7
+          "avg_repairs": 1.1
         },
         "random": {
           "solve_rate": 1.0,
-          "avg_time": 0.07254,
-          "avg_iterations": 11157.1,
+          "avg_time": 0.2422,
+          "avg_iterations": 44765.2,
           "avg_violations": 0.0,
-          "avg_repairs": 1.5
+          "avg_repairs": 1.6
         },
         "greedy": {
           "solve_rate": 1.0,
-          "avg_time": 0.07917,
-          "avg_iterations": 11614.7,
+          "avg_time": 0.19016,
+          "avg_iterations": 34756.6,
           "avg_violations": 0.0,
-          "avg_repairs": 1.6
+          "avg_repairs": 1.1
         }
       },
       "ltn": {
         "degree": {
-          "solve_rate": 0.9,
-          "avg_time": 2.41673,
-          "avg_iterations": 445.0,
-          "avg_violations": 0.4,
-          "avg_repairs": 1.5
+          "solve_rate": 1.0,
+          "avg_time": 1.61396,
+          "avg_iterations": 403.0,
+          "avg_violations": 0.0,
+          "avg_repairs": 1.3
         },
         "random": {
           "solve_rate": 1.0,
-          "avg_time": 2.40325,
-          "avg_iterations": 447.0,
+          "avg_time": 1.88053,
+          "avg_iterations": 463.0,
           "avg_violations": 0.0,
-          "avg_repairs": 1.6
+          "avg_repairs": 1.5
         },
         "greedy": {
-          "solve_rate": 0.9,
-          "avg_time": 2.39985,
-          "avg_iterations": 445.0,
-          "avg_violations": 0.4,
-          "avg_repairs": 1.5
+          "solve_rate": 1.0,
+          "avg_time": 1.62819,
+          "avg_iterations": 403.0,
+          "avg_violations": 0.0,
+          "avg_repairs": 1.3
         }
       }
     }
@@ -222,7 +273,7 @@
   "pairwise": [
     {
       "instance_id": "facil_01",
-      "difficulty": "facil",
+      "difficulty": "easy",
       "num_clues": 10,
       "unique_solution": true,
       "same_board": true,
@@ -237,10 +288,10 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 80,
-        "elapsed_time": 1.61379,
-        "final_loss": 0.61841,
-        "final_sat": 0.42378
+        "iterations": 60,
+        "elapsed_time": 0.73902,
+        "final_loss": 1.62416,
+        "final_sat": 0.40101
       },
       "lbm": {
         "solved": true,
@@ -252,14 +303,14 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 2821,
-        "elapsed_time": 0.01868,
+        "iterations": 5094,
+        "elapsed_time": 0.02754,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "facil_02",
-      "difficulty": "facil",
+      "difficulty": "easy",
       "num_clues": 10,
       "unique_solution": true,
       "same_board": true,
@@ -274,10 +325,10 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 40,
-        "elapsed_time": 0.22555,
-        "final_loss": 0.78541,
-        "final_sat": 0.38336
+        "iterations": 50,
+        "elapsed_time": 0.20229,
+        "final_loss": 2.78609,
+        "final_sat": 0.39768
       },
       "lbm": {
         "solved": true,
@@ -289,14 +340,14 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 610,
-        "elapsed_time": 0.00467,
+        "iterations": 4427,
+        "elapsed_time": 0.02387,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "facil_03",
-      "difficulty": "facil",
+      "difficulty": "easy",
       "num_clues": 10,
       "unique_solution": true,
       "same_board": true,
@@ -311,10 +362,10 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 50,
-        "elapsed_time": 0.27703,
-        "final_loss": 0.70714,
-        "final_sat": 0.3998
+        "iterations": 60,
+        "elapsed_time": 0.24181,
+        "final_loss": 1.7677,
+        "final_sat": 0.40083
       },
       "lbm": {
         "solved": true,
@@ -326,32 +377,32 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 2486,
-        "elapsed_time": 0.01608,
+        "iterations": 4850,
+        "elapsed_time": 0.02601,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "facil_04",
-      "difficulty": "facil",
+      "difficulty": "easy",
       "num_clues": 10,
       "unique_solution": true,
-      "same_board": false,
-      "diff_cells": 3,
+      "same_board": true,
+      "diff_cells": 0,
       "ltn": {
-        "solved": false,
-        "violations": 6,
+        "solved": true,
+        "violations": 0,
         "violations_by_rule": {
           "R1": 0,
-          "R2": 2,
-          "R3": 2,
-          "R4": 2,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
           "R5": 0
         },
-        "iterations": 250,
-        "elapsed_time": 1.37276,
-        "final_loss": 0.54071,
-        "final_sat": 0.46442
+        "iterations": 50,
+        "elapsed_time": 0.20261,
+        "final_loss": 2.67684,
+        "final_sat": 0.39829
       },
       "lbm": {
         "solved": true,
@@ -363,14 +414,14 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 1023,
-        "elapsed_time": 0.0072,
+        "iterations": 4344,
+        "elapsed_time": 0.02353,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "facil_05",
-      "difficulty": "facil",
+      "difficulty": "easy",
       "num_clues": 10,
       "unique_solution": true,
       "same_board": true,
@@ -385,10 +436,10 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 50,
-        "elapsed_time": 0.27749,
-        "final_loss": 0.74681,
-        "final_sat": 0.38517
+        "iterations": 60,
+        "elapsed_time": 0.25323,
+        "final_loss": 2.61616,
+        "final_sat": 0.39844
       },
       "lbm": {
         "solved": true,
@@ -400,14 +451,14 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 927,
-        "elapsed_time": 0.00649,
+        "iterations": 5094,
+        "elapsed_time": 0.02786,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "facil_06",
-      "difficulty": "facil",
+      "difficulty": "easy",
       "num_clues": 10,
       "unique_solution": true,
       "same_board": true,
@@ -423,9 +474,9 @@
           "R5": 0
         },
         "iterations": 40,
-        "elapsed_time": 0.22092,
-        "final_loss": 0.79296,
-        "final_sat": 0.38237
+        "elapsed_time": 0.16379,
+        "final_loss": 3.66326,
+        "final_sat": 0.39729
       },
       "lbm": {
         "solved": true,
@@ -437,14 +488,14 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 918,
-        "elapsed_time": 0.00631,
+        "iterations": 3857,
+        "elapsed_time": 0.02111,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "facil_07",
-      "difficulty": "facil",
+      "difficulty": "easy",
       "num_clues": 10,
       "unique_solution": true,
       "same_board": true,
@@ -459,10 +510,10 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 80,
-        "elapsed_time": 0.44395,
-        "final_loss": 0.62541,
-        "final_sat": 0.41902
+        "iterations": 60,
+        "elapsed_time": 0.24173,
+        "final_loss": 2.26834,
+        "final_sat": 0.39882
       },
       "lbm": {
         "solved": true,
@@ -474,14 +525,14 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 2656,
-        "elapsed_time": 0.01753,
+        "iterations": 4676,
+        "elapsed_time": 0.02544,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "facil_08",
-      "difficulty": "facil",
+      "difficulty": "easy",
       "num_clues": 10,
       "unique_solution": true,
       "same_board": true,
@@ -496,10 +547,10 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 50,
-        "elapsed_time": 0.28024,
-        "final_loss": 0.69807,
-        "final_sat": 0.39958
+        "iterations": 60,
+        "elapsed_time": 0.24257,
+        "final_loss": 1.709,
+        "final_sat": 0.40087
       },
       "lbm": {
         "solved": true,
@@ -511,14 +562,51 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 738,
-        "elapsed_time": 0.00542,
+        "iterations": 4275,
+        "elapsed_time": 0.02291,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "facil_09",
-      "difficulty": "facil",
+      "difficulty": "easy",
+      "num_clues": 10,
+      "unique_solution": true,
+      "same_board": true,
+      "diff_cells": 0,
+      "ltn": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 60,
+        "elapsed_time": 0.25102,
+        "final_loss": 2.43343,
+        "final_sat": 0.39871
+      },
+      "lbm": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 3886,
+        "elapsed_time": 0.02125,
+        "final_energy": 0.0
+      }
+    },
+    {
+      "instance_id": "facil_10",
+      "difficulty": "easy",
       "num_clues": 10,
       "unique_solution": true,
       "same_board": true,
@@ -534,9 +622,9 @@
           "R5": 0
         },
         "iterations": 50,
-        "elapsed_time": 0.27394,
-        "final_loss": 0.73447,
-        "final_sat": 0.38975
+        "elapsed_time": 0.2039,
+        "final_loss": 3.09153,
+        "final_sat": 0.3978
       },
       "lbm": {
         "solved": true,
@@ -548,51 +636,14 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 739,
-        "elapsed_time": 0.00543,
-        "final_energy": 0.0
-      }
-    },
-    {
-      "instance_id": "facil_10",
-      "difficulty": "facil",
-      "num_clues": 10,
-      "unique_solution": true,
-      "same_board": true,
-      "diff_cells": 0,
-      "ltn": {
-        "solved": true,
-        "violations": 0,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 60,
-        "elapsed_time": 0.33025,
-        "final_loss": 0.67767,
-        "final_sat": 0.39998
-      },
-      "lbm": {
-        "solved": true,
-        "violations": 0,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 747,
-        "elapsed_time": 0.00543,
+        "iterations": 4344,
+        "elapsed_time": 0.02393,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "medio_01",
-      "difficulty": "medio",
+      "difficulty": "medium",
       "num_clues": 7,
       "unique_solution": true,
       "same_board": true,
@@ -608,9 +659,9 @@
           "R5": 0
         },
         "iterations": 60,
-        "elapsed_time": 0.32217,
-        "final_loss": 0.66084,
-        "final_sat": 0.40435
+        "elapsed_time": 0.24006,
+        "final_loss": 1.25721,
+        "final_sat": 0.39982
       },
       "lbm": {
         "solved": true,
@@ -622,18 +673,18 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 1008,
-        "elapsed_time": 0.00691,
+        "iterations": 5634,
+        "elapsed_time": 0.03025,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "medio_02",
-      "difficulty": "medio",
+      "difficulty": "medium",
       "num_clues": 7,
       "unique_solution": true,
       "same_board": false,
-      "diff_cells": 2,
+      "diff_cells": 1,
       "ltn": {
         "solved": true,
         "violations": 0,
@@ -645,120 +696,9 @@
           "R5": 0
         },
         "iterations": 60,
-        "elapsed_time": 0.32086,
-        "final_loss": 0.6802,
-        "final_sat": 0.39891
-      },
-      "lbm": {
-        "solved": false,
-        "violations": 4,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 4,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 6000,
-        "elapsed_time": 0.03761,
-        "final_energy": 4.0
-      }
-    },
-    {
-      "instance_id": "medio_03",
-      "difficulty": "medio",
-      "num_clues": 7,
-      "unique_solution": true,
-      "same_board": false,
-      "diff_cells": 4,
-      "ltn": {
-        "solved": true,
-        "violations": 0,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 70,
-        "elapsed_time": 0.37589,
-        "final_loss": 0.666,
-        "final_sat": 0.40403
-      },
-      "lbm": {
-        "solved": false,
-        "violations": 1,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 1
-        },
-        "iterations": 6000,
-        "elapsed_time": 0.03704,
-        "final_energy": 1.0
-      }
-    },
-    {
-      "instance_id": "medio_04",
-      "difficulty": "medio",
-      "num_clues": 7,
-      "unique_solution": true,
-      "same_board": false,
-      "diff_cells": 8,
-      "ltn": {
-        "solved": false,
-        "violations": 4,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 4,
-          "R3": 0,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 250,
-        "elapsed_time": 1.35671,
-        "final_loss": 0.55093,
-        "final_sat": 0.45465
-      },
-      "lbm": {
-        "solved": false,
-        "violations": 1,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 1
-        },
-        "iterations": 6000,
-        "elapsed_time": 0.03801,
-        "final_energy": 1.0
-      }
-    },
-    {
-      "instance_id": "medio_05",
-      "difficulty": "medio",
-      "num_clues": 7,
-      "unique_solution": true,
-      "same_board": false,
-      "diff_cells": 3,
-      "ltn": {
-        "solved": true,
-        "violations": 0,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 40,
-        "elapsed_time": 0.2158,
-        "final_loss": 0.76722,
-        "final_sat": 0.38762
+        "elapsed_time": 0.24873,
+        "final_loss": 1.73178,
+        "final_sat": 0.39787
       },
       "lbm": {
         "solved": false,
@@ -770,14 +710,14 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 6000,
-        "elapsed_time": 0.03781,
-        "final_energy": 4.0
+        "iterations": 24000,
+        "elapsed_time": 0.12832,
+        "final_energy": 40.0
       }
     },
     {
-      "instance_id": "medio_06",
-      "difficulty": "medio",
+      "instance_id": "medio_03",
+      "difficulty": "medium",
       "num_clues": 7,
       "unique_solution": true,
       "same_board": true,
@@ -793,9 +733,9 @@
           "R5": 0
         },
         "iterations": 60,
-        "elapsed_time": 0.32531,
-        "final_loss": 0.67611,
-        "final_sat": 0.39746
+        "elapsed_time": 0.24297,
+        "final_loss": 2.10229,
+        "final_sat": 0.39765
       },
       "lbm": {
         "solved": true,
@@ -807,18 +747,129 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 2242,
-        "elapsed_time": 0.01464,
+        "iterations": 4147,
+        "elapsed_time": 0.02256,
+        "final_energy": 0.0
+      }
+    },
+    {
+      "instance_id": "medio_04",
+      "difficulty": "medium",
+      "num_clues": 7,
+      "unique_solution": true,
+      "same_board": true,
+      "diff_cells": 0,
+      "ltn": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 120,
+        "elapsed_time": 0.48149,
+        "final_loss": 0.86884,
+        "final_sat": 0.41798
+      },
+      "lbm": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 4691,
+        "elapsed_time": 0.02512,
+        "final_energy": 0.0
+      }
+    },
+    {
+      "instance_id": "medio_05",
+      "difficulty": "medium",
+      "num_clues": 7,
+      "unique_solution": true,
+      "same_board": true,
+      "diff_cells": 0,
+      "ltn": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 60,
+        "elapsed_time": 0.2407,
+        "final_loss": 1.66401,
+        "final_sat": 0.39877
+      },
+      "lbm": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 4386,
+        "elapsed_time": 0.02391,
+        "final_energy": 0.0
+      }
+    },
+    {
+      "instance_id": "medio_06",
+      "difficulty": "medium",
+      "num_clues": 7,
+      "unique_solution": true,
+      "same_board": true,
+      "diff_cells": 0,
+      "ltn": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 60,
+        "elapsed_time": 0.24063,
+        "final_loss": 1.59207,
+        "final_sat": 0.39783
+      },
+      "lbm": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 4785,
+        "elapsed_time": 0.02627,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "medio_07",
-      "difficulty": "medio",
+      "difficulty": "medium",
       "num_clues": 7,
       "unique_solution": true,
-      "same_board": false,
-      "diff_cells": 4,
+      "same_board": true,
+      "diff_cells": 0,
       "ltn": {
         "solved": true,
         "violations": 0,
@@ -830,46 +881,9 @@
           "R5": 0
         },
         "iterations": 30,
-        "elapsed_time": 0.16753,
-        "final_loss": 0.82187,
-        "final_sat": 0.38762
-      },
-      "lbm": {
-        "solved": false,
-        "violations": 2,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 2
-        },
-        "iterations": 6000,
-        "elapsed_time": 0.03817,
-        "final_energy": 2.0
-      }
-    },
-    {
-      "instance_id": "medio_08",
-      "difficulty": "medio",
-      "num_clues": 7,
-      "unique_solution": true,
-      "same_board": false,
-      "diff_cells": 5,
-      "ltn": {
-        "solved": false,
-        "violations": 6,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 2,
-          "R3": 2,
-          "R4": 2,
-          "R5": 0
-        },
-        "iterations": 250,
-        "elapsed_time": 1.39294,
-        "final_loss": 0.54067,
-        "final_sat": 0.4657
+        "elapsed_time": 0.12246,
+        "final_loss": 2.35739,
+        "final_sat": 0.39688
       },
       "lbm": {
         "solved": true,
@@ -881,92 +895,55 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 811,
-        "elapsed_time": 0.00589,
+        "iterations": 5880,
+        "elapsed_time": 0.03161,
+        "final_energy": 0.0
+      }
+    },
+    {
+      "instance_id": "medio_08",
+      "difficulty": "medium",
+      "num_clues": 7,
+      "unique_solution": true,
+      "same_board": true,
+      "diff_cells": 0,
+      "ltn": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 80,
+        "elapsed_time": 0.32694,
+        "final_loss": 1.35845,
+        "final_sat": 0.39986
+      },
+      "lbm": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 5089,
+        "elapsed_time": 0.02798,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "medio_09",
-      "difficulty": "medio",
+      "difficulty": "medium",
       "num_clues": 7,
       "unique_solution": true,
-      "same_board": false,
-      "diff_cells": 4,
-      "ltn": {
-        "solved": false,
-        "violations": 6,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 2,
-          "R3": 2,
-          "R4": 2,
-          "R5": 0
-        },
-        "iterations": 250,
-        "elapsed_time": 1.38101,
-        "final_loss": 0.55154,
-        "final_sat": 0.45385
-      },
-      "lbm": {
-        "solved": false,
-        "violations": 1,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 1
-        },
-        "iterations": 6000,
-        "elapsed_time": 0.03846,
-        "final_energy": 1.0
-      }
-    },
-    {
-      "instance_id": "medio_10",
-      "difficulty": "medio",
-      "num_clues": 7,
-      "unique_solution": true,
-      "same_board": false,
-      "diff_cells": 5,
-      "ltn": {
-        "solved": false,
-        "violations": 4,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 4,
-          "R3": 0,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 250,
-        "elapsed_time": 1.37581,
-        "final_loss": 0.55467,
-        "final_sat": 0.45187
-      },
-      "lbm": {
-        "solved": false,
-        "violations": 1,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 1
-        },
-        "iterations": 6000,
-        "elapsed_time": 0.03863,
-        "final_energy": 1.0
-      }
-    },
-    {
-      "instance_id": "dificil_01",
-      "difficulty": "dificil",
-      "num_clues": 4,
-      "unique_solution": false,
-      "same_board": false,
-      "diff_cells": 10,
+      "same_board": true,
+      "diff_cells": 0,
       "ltn": {
         "solved": true,
         "violations": 0,
@@ -977,33 +954,33 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 100,
-        "elapsed_time": 0.52549,
-        "final_loss": 0.59946,
-        "final_sat": 0.42888
+        "iterations": 60,
+        "elapsed_time": 0.24542,
+        "final_loss": 1.52197,
+        "final_sat": 0.39844
       },
       "lbm": {
-        "solved": false,
-        "violations": 1,
+        "solved": true,
+        "violations": 0,
         "violations_by_rule": {
           "R1": 0,
           "R2": 0,
           "R3": 0,
           "R4": 0,
-          "R5": 1
+          "R5": 0
         },
-        "iterations": 6000,
-        "elapsed_time": 0.03896,
-        "final_energy": 1.0
+        "iterations": 17782,
+        "elapsed_time": 0.0969,
+        "final_energy": 0.0
       }
     },
     {
-      "instance_id": "dificil_02",
-      "difficulty": "dificil",
-      "num_clues": 4,
-      "unique_solution": false,
-      "same_board": false,
-      "diff_cells": 5,
+      "instance_id": "medio_10",
+      "difficulty": "medium",
+      "num_clues": 7,
+      "unique_solution": true,
+      "same_board": true,
+      "diff_cells": 0,
       "ltn": {
         "solved": true,
         "violations": 0,
@@ -1015,69 +992,32 @@
           "R5": 0
         },
         "iterations": 50,
-        "elapsed_time": 0.24598,
-        "final_loss": 0.73348,
-        "final_sat": 0.3894
+        "elapsed_time": 0.20101,
+        "final_loss": 2.88019,
+        "final_sat": 0.39728
       },
       "lbm": {
-        "solved": false,
-        "violations": 4,
+        "solved": true,
+        "violations": 0,
         "violations_by_rule": {
-          "R1": 4,
+          "R1": 0,
           "R2": 0,
           "R3": 0,
           "R4": 0,
           "R5": 0
         },
-        "iterations": 6000,
-        "elapsed_time": 0.03907,
-        "final_energy": 4.0
+        "iterations": 16206,
+        "elapsed_time": 0.08651,
+        "final_energy": 0.0
       }
     },
     {
-      "instance_id": "dificil_03",
-      "difficulty": "dificil",
+      "instance_id": "dificil_01",
+      "difficulty": "hard",
       "num_clues": 4,
       "unique_solution": false,
       "same_board": false,
-      "diff_cells": 12,
-      "ltn": {
-        "solved": false,
-        "violations": 6,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 2,
-          "R3": 2,
-          "R4": 2,
-          "R5": 0
-        },
-        "iterations": 250,
-        "elapsed_time": 1.19472,
-        "final_loss": 0.55482,
-        "final_sat": 0.4529
-      },
-      "lbm": {
-        "solved": false,
-        "violations": 4,
-        "violations_by_rule": {
-          "R1": 2,
-          "R2": 2,
-          "R3": 0,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 6000,
-        "elapsed_time": 0.03704,
-        "final_energy": 4.0
-      }
-    },
-    {
-      "instance_id": "dificil_04",
-      "difficulty": "dificil",
-      "num_clues": 4,
-      "unique_solution": false,
-      "same_board": false,
-      "diff_cells": 8,
+      "diff_cells": 4,
       "ltn": {
         "solved": true,
         "violations": 0,
@@ -1088,47 +1028,121 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 100,
-        "elapsed_time": 0.54683,
-        "final_loss": 0.62169,
-        "final_sat": 0.41524
+        "iterations": 80,
+        "elapsed_time": 0.31951,
+        "final_loss": 0.84824,
+        "final_sat": 0.39789
       },
       "lbm": {
-        "solved": false,
-        "violations": 4,
+        "solved": true,
+        "violations": 0,
         "violations_by_rule": {
           "R1": 0,
           "R2": 0,
-          "R3": 4,
+          "R3": 0,
           "R4": 0,
           "R5": 0
         },
-        "iterations": 6000,
-        "elapsed_time": 0.03888,
-        "final_energy": 4.0
+        "iterations": 4700,
+        "elapsed_time": 0.02586,
+        "final_energy": 0.0
       }
     },
     {
-      "instance_id": "dificil_05",
-      "difficulty": "dificil",
+      "instance_id": "dificil_02",
+      "difficulty": "hard",
+      "num_clues": 4,
+      "unique_solution": false,
+      "same_board": false,
+      "diff_cells": 4,
+      "ltn": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 110,
+        "elapsed_time": 0.44628,
+        "final_loss": 0.78063,
+        "final_sat": 0.40522
+      },
+      "lbm": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 16120,
+        "elapsed_time": 0.08749,
+        "final_energy": 0.0
+      }
+    },
+    {
+      "instance_id": "dificil_03",
+      "difficulty": "hard",
+      "num_clues": 4,
+      "unique_solution": false,
+      "same_board": false,
+      "diff_cells": 4,
+      "ltn": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 130,
+        "elapsed_time": 0.53576,
+        "final_loss": 0.8626,
+        "final_sat": 0.40261
+      },
+      "lbm": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 16575,
+        "elapsed_time": 0.08852,
+        "final_energy": 0.0
+      }
+    },
+    {
+      "instance_id": "dificil_04",
+      "difficulty": "hard",
       "num_clues": 4,
       "unique_solution": false,
       "same_board": false,
       "diff_cells": 10,
       "ltn": {
-        "solved": false,
-        "violations": 6,
+        "solved": true,
+        "violations": 0,
         "violations_by_rule": {
           "R1": 0,
-          "R2": 2,
-          "R3": 2,
-          "R4": 2,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
           "R5": 0
         },
-        "iterations": 250,
-        "elapsed_time": 1.21233,
-        "final_loss": 0.53661,
-        "final_sat": 0.46967
+        "iterations": 230,
+        "elapsed_time": 0.94655,
+        "final_loss": 0.69262,
+        "final_sat": 0.40846
       },
       "lbm": {
         "solved": true,
@@ -1140,14 +1154,51 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 3072,
-        "elapsed_time": 0.02033,
+        "iterations": 4701,
+        "elapsed_time": 0.02632,
+        "final_energy": 0.0
+      }
+    },
+    {
+      "instance_id": "dificil_05",
+      "difficulty": "hard",
+      "num_clues": 4,
+      "unique_solution": false,
+      "same_board": false,
+      "diff_cells": 4,
+      "ltn": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 120,
+        "elapsed_time": 0.5276,
+        "final_loss": 0.7485,
+        "final_sat": 0.40232
+      },
+      "lbm": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 17152,
+        "elapsed_time": 0.09555,
         "final_energy": 0.0
       }
     },
     {
       "instance_id": "dificil_06",
-      "difficulty": "dificil",
+      "difficulty": "hard",
       "num_clues": 4,
       "unique_solution": false,
       "same_board": false,
@@ -1162,33 +1213,33 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 50,
-        "elapsed_time": 0.2733,
-        "final_loss": 0.72134,
-        "final_sat": 0.39379
+        "iterations": 60,
+        "elapsed_time": 0.25721,
+        "final_loss": 1.12011,
+        "final_sat": 0.39768
       },
       "lbm": {
-        "solved": false,
-        "violations": 4,
+        "solved": true,
+        "violations": 0,
         "violations_by_rule": {
-          "R1": 2,
-          "R2": 2,
+          "R1": 0,
+          "R2": 0,
           "R3": 0,
           "R4": 0,
           "R5": 0
         },
-        "iterations": 6000,
-        "elapsed_time": 0.03902,
-        "final_energy": 4.0
+        "iterations": 6109,
+        "elapsed_time": 0.03439,
+        "final_energy": 0.0
       }
     },
     {
       "instance_id": "dificil_07",
-      "difficulty": "dificil",
+      "difficulty": "hard",
       "num_clues": 4,
       "unique_solution": false,
       "same_board": false,
-      "diff_cells": 7,
+      "diff_cells": 6,
       "ltn": {
         "solved": true,
         "violations": 0,
@@ -1200,120 +1251,46 @@
           "R5": 0
         },
         "iterations": 90,
-        "elapsed_time": 0.48884,
-        "final_loss": 0.65206,
-        "final_sat": 0.39838
+        "elapsed_time": 0.36433,
+        "final_loss": 1.10083,
+        "final_sat": 0.39778
       },
       "lbm": {
         "solved": false,
-        "violations": 4,
+        "violations": 1,
         "violations_by_rule": {
-          "R1": 2,
+          "R1": 0,
           "R2": 0,
-          "R3": 2,
+          "R3": 0,
           "R4": 0,
-          "R5": 0
+          "R5": 1
         },
-        "iterations": 6000,
-        "elapsed_time": 0.03903,
-        "final_energy": 4.0
+        "iterations": 24000,
+        "elapsed_time": 0.12712,
+        "final_energy": 10.0
       }
     },
     {
       "instance_id": "dificil_08",
-      "difficulty": "dificil",
-      "num_clues": 4,
-      "unique_solution": false,
-      "same_board": false,
-      "diff_cells": 9,
-      "ltn": {
-        "solved": true,
-        "violations": 0,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 50,
-        "elapsed_time": 0.27199,
-        "final_loss": 0.72575,
-        "final_sat": 0.39166
-      },
-      "lbm": {
-        "solved": false,
-        "violations": 4,
-        "violations_by_rule": {
-          "R1": 4,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 6000,
-        "elapsed_time": 0.03853,
-        "final_energy": 4.0
-      }
-    },
-    {
-      "instance_id": "dificil_09",
-      "difficulty": "dificil",
-      "num_clues": 4,
-      "unique_solution": false,
-      "same_board": false,
-      "diff_cells": 4,
-      "ltn": {
-        "solved": false,
-        "violations": 6,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 2,
-          "R3": 2,
-          "R4": 2,
-          "R5": 0
-        },
-        "iterations": 250,
-        "elapsed_time": 1.34413,
-        "final_loss": 0.53898,
-        "final_sat": 0.46796
-      },
-      "lbm": {
-        "solved": true,
-        "violations": 0,
-        "violations_by_rule": {
-          "R1": 0,
-          "R2": 0,
-          "R3": 0,
-          "R4": 0,
-          "R5": 0
-        },
-        "iterations": 4949,
-        "elapsed_time": 0.03257,
-        "final_energy": 0.0
-      }
-    },
-    {
-      "instance_id": "dificil_10",
-      "difficulty": "dificil",
+      "difficulty": "hard",
       "num_clues": 4,
       "unique_solution": false,
       "same_board": false,
       "diff_cells": 7,
       "ltn": {
-        "solved": false,
-        "violations": 6,
+        "solved": true,
+        "violations": 0,
         "violations_by_rule": {
           "R1": 0,
-          "R2": 2,
-          "R3": 2,
-          "R4": 2,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
           "R5": 0
         },
-        "iterations": 250,
-        "elapsed_time": 1.25017,
-        "final_loss": 0.53978,
-        "final_sat": 0.4681
+        "iterations": 160,
+        "elapsed_time": 0.64234,
+        "final_loss": 0.76339,
+        "final_sat": 0.40127
       },
       "lbm": {
         "solved": true,
@@ -1325,8 +1302,82 @@
           "R4": 0,
           "R5": 0
         },
-        "iterations": 2615,
-        "elapsed_time": 0.01672,
+        "iterations": 5088,
+        "elapsed_time": 0.02759,
+        "final_energy": 0.0
+      }
+    },
+    {
+      "instance_id": "dificil_09",
+      "difficulty": "hard",
+      "num_clues": 4,
+      "unique_solution": false,
+      "same_board": false,
+      "diff_cells": 11,
+      "ltn": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 130,
+        "elapsed_time": 0.53383,
+        "final_loss": 0.83051,
+        "final_sat": 0.4008
+      },
+      "lbm": {
+        "solved": false,
+        "violations": 1,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 1
+        },
+        "iterations": 24000,
+        "elapsed_time": 0.12948,
+        "final_energy": 10.0
+      }
+    },
+    {
+      "instance_id": "dificil_10",
+      "difficulty": "hard",
+      "num_clues": 4,
+      "unique_solution": false,
+      "same_board": false,
+      "diff_cells": 4,
+      "ltn": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 150,
+        "elapsed_time": 0.6017,
+        "final_loss": 0.72478,
+        "final_sat": 0.41667
+      },
+      "lbm": {
+        "solved": true,
+        "violations": 0,
+        "violations_by_rule": {
+          "R1": 0,
+          "R2": 0,
+          "R3": 0,
+          "R4": 0,
+          "R5": 0
+        },
+        "iterations": 4207,
+        "elapsed_time": 0.02269,
         "final_energy": 0.0
       }
     }
@@ -1335,1145 +1386,1145 @@
     "ltn": [
       {
         "instance_id": "facil_01",
-        "difficulty": "facil",
-        "unique_boards": 2,
-        "varied": true,
-        "times": [
-          1.61379,
-          0.17314,
-          1.39982
-        ],
-        "violations": [
-          0,
-          0,
-          4
-        ],
-        "time_var": 0.4028861168389229,
-        "viol_var": 3.555555555555556,
-        "solve_rate": 0.6666666666666666
-      },
-      {
-        "instance_id": "facil_02",
-        "difficulty": "facil",
-        "unique_boards": 2,
-        "varied": true,
-        "times": [
-          0.22555,
-          1.38969,
-          0.27628
-        ],
-        "violations": [
-          0,
-          6,
-          0
-        ],
-        "time_var": 0.2886095767646233,
-        "viol_var": 8.0,
-        "solve_rate": 0.6666666666666666
-      },
-      {
-        "instance_id": "facil_03",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.27703,
-          0.27953,
-          0.27829
+          0.73902,
+          0.16184,
+          0.2447
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 1.0420206750820733e-06,
+        "time_var": 0.0649291770400375,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "facil_02",
+        "difficulty": "easy",
+        "unique_boards": 1,
+        "varied": false,
+        "times": [
+          0.20229,
+          0.20466,
+          0.20887
+        ],
+        "violations": [
+          0,
+          0,
+          0
+        ],
+        "time_var": 7.4136571731348725e-06,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "facil_03",
+        "difficulty": "easy",
+        "unique_boards": 1,
+        "varied": false,
+        "times": [
+          0.24181,
+          0.16013,
+          0.24146
+        ],
+        "violations": [
+          0,
+          0,
+          0
+        ],
+        "time_var": 0.0014764091187700872,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_04",
-        "difficulty": "facil",
-        "unique_boards": 2,
-        "varied": true,
-        "times": [
-          1.37276,
-          0.16869,
-          0.1691
-        ],
-        "violations": [
-          6,
-          0,
-          0
-        ],
-        "time_var": 0.3220640235090684,
-        "viol_var": 8.0,
-        "solve_rate": 0.6666666666666666
-      },
-      {
-        "instance_id": "facil_05",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.27749,
-          0.27678,
-          0.22156
+          0.20261,
+          0.20563,
+          0.20498
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.0006863956884345935,
+        "time_var": 1.6830169330233442e-06,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "facil_05",
+        "difficulty": "easy",
+        "unique_boards": 1,
+        "varied": false,
+        "times": [
+          0.25323,
+          0.21709,
+          0.20619
+        ],
+        "violations": [
+          0,
+          0,
+          0
+        ],
+        "time_var": 0.00040418568107912804,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_06",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.22092,
-          0.16744,
-          0.27549
+          0.16379,
+          0.20988,
+          0.24573
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.001945910218602039,
+        "time_var": 0.0011247038509666792,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_07",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.44395,
-          0.27614,
-          0.22002
+          0.24173,
+          0.24145,
+          0.20775
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.009050864251969794,
+        "time_var": 0.00025441167075478566,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_08",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.28024,
-          0.45067,
-          0.22281
+          0.24257,
+          0.20065,
+          0.24292
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.009362583993745484,
+        "time_var": 0.0003938271599376701,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_09",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.27394,
-          0.32898,
-          0.2731
+          0.25102,
+          0.20104,
+          0.20013
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.0006835446777073644,
+        "time_var": 0.0005654322362078247,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_10",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.33025,
-          0.2784,
-          0.16569
+          0.2039,
+          0.16128,
+          0.20206
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.004718929914233716,
+        "time_var": 0.0003870529540208962,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "medio_01",
-        "difficulty": "medio",
-        "unique_boards": 2,
-        "varied": true,
-        "times": [
-          0.32217,
-          1.34746,
-          0.32238
-        ],
-        "violations": [
-          0,
-          4,
-          0
-        ],
-        "time_var": 0.2335571170207776,
-        "viol_var": 3.555555555555556,
-        "solve_rate": 0.6666666666666666
-      },
-      {
-        "instance_id": "medio_02",
-        "difficulty": "medio",
-        "unique_boards": 2,
-        "varied": true,
-        "times": [
-          0.32086,
-          0.32415,
-          1.33755
-        ],
-        "violations": [
-          0,
-          0,
-          4
-        ],
-        "time_var": 0.22895978666125275,
-        "viol_var": 3.555555555555556,
-        "solve_rate": 0.6666666666666666
-      },
-      {
-        "instance_id": "medio_03",
-        "difficulty": "medio",
+        "difficulty": "medium",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.37589,
-          0.37809,
-          0.37536
+          0.24006,
+          0.24003,
+          0.2427
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 1.399611972169034e-06,
+        "time_var": 1.5696474633063357e-06,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "medio_02",
+        "difficulty": "medium",
+        "unique_boards": 1,
+        "varied": false,
+        "times": [
+          0.24873,
+          0.28346,
+          0.24491
+        ],
+        "violations": [
+          0,
+          0,
+          0
+        ],
+        "time_var": 0.0003007720008483682,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "medio_03",
+        "difficulty": "medium",
+        "unique_boards": 1,
+        "varied": false,
+        "times": [
+          0.24297,
+          0.20051,
+          0.28498
+        ],
+        "violations": [
+          0,
+          0,
+          0
+        ],
+        "time_var": 0.0011892122773214861,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "medio_04",
-        "difficulty": "medio",
-        "unique_boards": 3,
-        "varied": true,
-        "times": [
-          1.35671,
-          0.27223,
-          1.36005
-        ],
-        "violations": [
-          4,
-          0,
-          4
-        ],
-        "time_var": 0.2621654005906612,
-        "viol_var": 3.555555555555556,
-        "solve_rate": 0.3333333333333333
-      },
-      {
-        "instance_id": "medio_05",
-        "difficulty": "medio",
+        "difficulty": "medium",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.2158,
-          0.48713,
-          0.37945
+          0.48149,
+          0.24321,
+          0.4845
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.01244460527956103,
+        "time_var": 0.012778705097584582,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "medio_05",
+        "difficulty": "medium",
+        "unique_boards": 1,
+        "varied": false,
+        "times": [
+          0.2407,
+          0.32715,
+          0.39947
+        ],
+        "violations": [
+          0,
+          0,
+          0
+        ],
+        "time_var": 0.004212155275148237,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "medio_06",
-        "difficulty": "medio",
+        "difficulty": "medium",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.32531,
-          0.32272,
-          0.27814
+          0.24063,
+          0.28106,
+          0.24114
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.0004688320806635235,
+        "time_var": 0.00035872476738354136,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "medio_07",
-        "difficulty": "medio",
-        "unique_boards": 2,
-        "varied": true,
+        "difficulty": "medium",
+        "unique_boards": 1,
+        "varied": false,
         "times": [
-          0.16753,
-          1.45656,
-          0.22254
+          0.12246,
+          0.24071,
+          0.16359
         ],
         "violations": [
           0,
-          10,
+          0,
           0
         ],
-        "time_var": 0.3541578974222477,
-        "viol_var": 22.222222222222218,
-        "solve_rate": 0.6666666666666666
+        "time_var": 0.0024025675686705134,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
       },
       {
         "instance_id": "medio_08",
-        "difficulty": "medio",
-        "unique_boards": 2,
-        "varied": true,
+        "difficulty": "medium",
+        "unique_boards": 1,
+        "varied": false,
         "times": [
-          1.39294,
-          0.38766,
-          0.38756
+          0.32694,
+          0.26479,
+          0.32699
         ],
         "violations": [
-          6,
+          0,
           0,
           0
         ],
-        "time_var": 0.22459503993133134,
-        "viol_var": 8.0,
-        "solve_rate": 0.6666666666666666
+        "time_var": 0.0008590971447784589,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
       },
       {
         "instance_id": "medio_09",
-        "difficulty": "medio",
-        "unique_boards": 3,
-        "varied": true,
+        "difficulty": "medium",
+        "unique_boards": 1,
+        "varied": false,
         "times": [
-          1.38101,
-          1.37628,
-          1.38777
+          0.24542,
+          0.29227,
+          0.20499
         ],
         "violations": [
-          6,
-          8,
-          4
+          0,
+          0,
+          0
         ],
-        "time_var": 2.2246081966534244e-05,
-        "viol_var": 2.6666666666666665,
-        "solve_rate": 0.0
+        "time_var": 0.0012719555685954292,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
       },
       {
         "instance_id": "medio_10",
-        "difficulty": "medio",
-        "unique_boards": 3,
-        "varied": true,
+        "difficulty": "medium",
+        "unique_boards": 1,
+        "varied": false,
         "times": [
-          1.37581,
-          1.35978,
-          0.16048
+          0.20101,
+          0.24133,
+          0.20241
         ],
         "violations": [
-          4,
-          4,
+          0,
+          0,
           0
         ],
-        "time_var": 0.32395509483254453,
-        "viol_var": 3.555555555555556,
-        "solve_rate": 0.3333333333333333
+        "time_var": 0.00034927138165874347,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
       },
       {
         "instance_id": "dificil_01",
-        "difficulty": "dificil",
-        "unique_boards": 3,
+        "difficulty": "hard",
+        "unique_boards": 2,
         "varied": true,
         "times": [
-          0.52549,
-          0.20976,
-          1.31575
+          0.31951,
+          0.4877,
+          1.02063
         ],
         "violations": [
           0,
           0,
           4
         ],
-        "time_var": 0.21638054097544734,
+        "time_var": 0.08932064838011516,
         "viol_var": 3.555555555555556,
         "solve_rate": 0.6666666666666666
       },
       {
         "instance_id": "dificil_02",
-        "difficulty": "dificil",
-        "unique_boards": 3,
-        "varied": true,
+        "difficulty": "hard",
+        "unique_boards": 1,
+        "varied": false,
         "times": [
-          0.24598,
-          1.26001,
-          1.34154
+          0.44628,
+          0.55728,
+          0.47782
         ],
         "violations": [
           0,
-          6,
-          10
+          0,
+          0
         ],
-        "time_var": 0.24835238194060694,
-        "viol_var": 16.88888888888889,
-        "solve_rate": 0.3333333333333333
+        "time_var": 0.00218117220021271,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
       },
       {
         "instance_id": "dificil_03",
-        "difficulty": "dificil",
-        "unique_boards": 3,
-        "varied": true,
+        "difficulty": "hard",
+        "unique_boards": 1,
+        "varied": false,
         "times": [
-          1.19472,
-          1.19282,
-          0.44136
+          0.53576,
+          0.44828,
+          0.44454
         ],
         "violations": [
-          6,
-          6,
+          0,
+          0,
           0
         ],
-        "time_var": 0.12580516371010586,
-        "viol_var": 8.0,
-        "solve_rate": 0.3333333333333333
+        "time_var": 0.0017764288361316403,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
       },
       {
         "instance_id": "dificil_04",
-        "difficulty": "dificil",
-        "unique_boards": 2,
+        "difficulty": "hard",
+        "unique_boards": 3,
         "varied": true,
         "times": [
-          0.54683,
-          0.44163,
-          0.2537
+          0.94655,
+          0.71649,
+          0.50071
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.014701022558806552,
+        "time_var": 0.033140206882956685,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "dificil_05",
-        "difficulty": "dificil",
+        "difficulty": "hard",
         "unique_boards": 3,
         "varied": true,
         "times": [
-          1.21233,
-          0.21642,
-          1.34391
-        ],
-        "violations": [
-          6,
-          0,
-          6
-        ],
-        "time_var": 0.25337444596812725,
-        "viol_var": 8.0,
-        "solve_rate": 0.3333333333333333
-      },
-      {
-        "instance_id": "dificil_06",
-        "difficulty": "dificil",
-        "unique_boards": 2,
-        "varied": true,
-        "times": [
-          0.2733,
-          0.27507,
-          1.36856
-        ],
-        "violations": [
-          0,
-          0,
-          6
-        ],
-        "time_var": 0.26614453962216666,
-        "viol_var": 8.0,
-        "solve_rate": 0.6666666666666666
-      },
-      {
-        "instance_id": "dificil_07",
-        "difficulty": "dificil",
-        "unique_boards": 2,
-        "varied": true,
-        "times": [
-          0.48884,
-          0.27139,
-          0.27198
+          0.5276,
+          0.57702,
+          0.45695
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.010479300572178753,
+        "time_var": 0.0024277744879690477,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "dificil_06",
+        "difficulty": "hard",
+        "unique_boards": 2,
+        "varied": true,
+        "times": [
+          0.25721,
+          0.45448,
+          0.44238
+        ],
+        "violations": [
+          0,
+          0,
+          0
+        ],
+        "time_var": 0.0081504084898769,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "dificil_07",
+        "difficulty": "hard",
+        "unique_boards": 2,
+        "varied": true,
+        "times": [
+          0.36433,
+          0.64642,
+          0.20452
+        ],
+        "violations": [
+          0,
+          0,
+          0
+        ],
+        "time_var": 0.03337664841483031,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "dificil_08",
-        "difficulty": "dificil",
+        "difficulty": "hard",
         "unique_boards": 2,
         "varied": true,
         "times": [
-          0.27199,
-          1.36638,
-          0.38291
+          0.64234,
+          1.01559,
+          0.67738
         ],
         "violations": [
           0,
-          8,
+          6,
           0
         ],
-        "time_var": 0.2419117639294638,
-        "viol_var": 14.222222222222223,
+        "time_var": 0.028325080769304855,
+        "viol_var": 8.0,
         "solve_rate": 0.6666666666666666
       },
       {
         "instance_id": "dificil_09",
-        "difficulty": "dificil",
-        "unique_boards": 3,
+        "difficulty": "hard",
+        "unique_boards": 2,
         "varied": true,
         "times": [
-          1.34413,
-          1.30554,
-          0.35431
+          0.53383,
+          0.80047,
+          0.51897
         ],
         "violations": [
-          6,
-          6,
+          0,
+          0,
           0
         ],
-        "time_var": 0.20956326399493844,
-        "viol_var": 8.0,
-        "solve_rate": 0.3333333333333333
+        "time_var": 0.016728111525233583,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
       },
       {
         "instance_id": "dificil_10",
-        "difficulty": "dificil",
-        "unique_boards": 3,
+        "difficulty": "hard",
+        "unique_boards": 2,
         "varied": true,
         "times": [
-          1.25017,
-          0.64704,
-          1.43241
+          0.6017,
+          0.57143,
+          1.00747
         ],
         "violations": [
-          6,
+          0,
           0,
           4
         ],
-        "time_var": 0.11264199427038946,
-        "viol_var": 6.222222222222221,
-        "solve_rate": 0.3333333333333333
+        "time_var": 0.039521500492894844,
+        "viol_var": 3.555555555555556,
+        "solve_rate": 0.6666666666666666
       }
     ],
     "lbm": [
       {
         "instance_id": "facil_01",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.01868,
-          0.0061,
-          0.0179
+          0.02754,
+          0.02919,
+          0.02416
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 3.310696581506795e-05,
+        "time_var": 4.377627769262424e-06,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_02",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.00467,
-          0.01805,
-          0.00591
+          0.02387,
+          0.0864,
+          0.02451
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 3.643595868273352e-05,
+        "time_var": 0.0008600482423131625,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_03",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.01608,
-          0.00601,
-          0.00515
+          0.02601,
+          0.02728,
+          0.02673
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 2.4640970750450813e-05,
+        "time_var": 2.7061337971773786e-07,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_04",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.0072,
-          0.00616,
-          0.00621
+          0.02353,
+          0.02044,
+          0.13056
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 2.2835750135776118e-07,
+        "time_var": 0.0026215599700931506,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_05",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.00649,
-          0.0063,
-          0.01807
+          0.02786,
+          0.02413,
+          0.0263
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 3.0314619905852533e-05,
+        "time_var": 2.3411861926522607e-06,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_06",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.00631,
-          0.00617,
-          0.00459
+          0.02111,
+          0.02321,
+          0.01404
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 6.061255867439544e-07,
+        "time_var": 1.5392107979386813e-05,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_07",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.01753,
-          0.00456,
-          0.00571
+          0.02544,
+          0.03365,
+          0.0223
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 3.434937296540448e-05,
+        "time_var": 2.2921448696876996e-05,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_08",
-        "difficulty": "facil",
-        "unique_boards": 2,
-        "varied": true,
-        "times": [
-          0.00542,
-          0.00776,
-          0.03679
-        ],
-        "violations": [
-          0,
-          0,
-          4
-        ],
-        "time_var": 0.0002036072463109075,
-        "viol_var": 3.555555555555556,
-        "solve_rate": 0.6666666666666666
-      },
-      {
-        "instance_id": "facil_09",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.00543,
-          0.02771,
-          0.01644
+          0.02291,
+          0.02289,
+          0.01953
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 8.27988533657794e-05,
+        "time_var": 2.5289852500363757e-06,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "facil_09",
+        "difficulty": "easy",
+        "unique_boards": 1,
+        "varied": false,
+        "times": [
+          0.02125,
+          0.02569,
+          0.02318
+        ],
+        "violations": [
+          0,
+          0,
+          0
+        ],
+        "time_var": 3.302961678210152e-06,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "facil_10",
-        "difficulty": "facil",
+        "difficulty": "easy",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.00543,
-          0.00387,
-          0.00462
+          0.02393,
+          0.02678,
+          0.02441
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 4.036022684051888e-07,
+        "time_var": 1.5562182307304686e-06,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "medio_01",
-        "difficulty": "medio",
+        "difficulty": "medium",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.00691,
-          0.03088,
-          0.03021
+          0.03025,
+          0.02293,
+          0.02575
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.00012419435150105108,
+        "time_var": 9.082152688610694e-06,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "medio_02",
-        "difficulty": "medio",
-        "unique_boards": 3,
-        "varied": true,
-        "times": [
-          0.03761,
-          0.03689,
-          0.03641
-        ],
-        "violations": [
-          4,
-          4,
-          4
-        ],
-        "time_var": 2.441732330808701e-07,
-        "viol_var": 0.0,
-        "solve_rate": 0.0
-      },
-      {
-        "instance_id": "medio_03",
-        "difficulty": "medio",
+        "difficulty": "medium",
         "unique_boards": 2,
         "varied": true,
         "times": [
-          0.03704,
-          0.02807,
-          0.0062
+          0.12832,
+          0.0844,
+          0.09145
         ],
         "violations": [
-          1,
+          4,
           0,
           0
         ],
-        "time_var": 0.00016771751249065425,
+        "time_var": 0.0003707976372294846,
+        "viol_var": 3.555555555555556,
+        "solve_rate": 0.6666666666666666
+      },
+      {
+        "instance_id": "medio_03",
+        "difficulty": "medium",
+        "unique_boards": 2,
+        "varied": true,
+        "times": [
+          0.02256,
+          0.12821,
+          0.02853
+        ],
+        "violations": [
+          0,
+          1,
+          0
+        ],
+        "time_var": 0.0023483015741090052,
         "viol_var": 0.22222222222222224,
         "solve_rate": 0.6666666666666666
       },
       {
         "instance_id": "medio_04",
-        "difficulty": "medio",
-        "unique_boards": 3,
+        "difficulty": "medium",
+        "unique_boards": 2,
         "varied": true,
         "times": [
-          0.03801,
-          0.03672,
-          0.00649
+          0.02512,
+          0.03162,
+          0.12764
         ],
         "violations": [
-          1,
-          4,
-          0
+          0,
+          0,
+          4
         ],
-        "time_var": 0.00021209582348829525,
-        "viol_var": 2.888888888888889,
-        "solve_rate": 0.3333333333333333
+        "time_var": 0.002196977325738545,
+        "viol_var": 3.555555555555556,
+        "solve_rate": 0.6666666666666666
       },
       {
         "instance_id": "medio_05",
-        "difficulty": "medio",
-        "unique_boards": 3,
+        "difficulty": "medium",
+        "unique_boards": 2,
         "varied": true,
         "times": [
-          0.03781,
-          0.03746,
-          0.01834
+          0.02391,
+          0.08718,
+          0.12739
         ],
         "violations": [
-          4,
-          1,
-          0
+          0,
+          0,
+          4
         ],
-        "time_var": 8.271338877077778e-05,
-        "viol_var": 2.888888888888889,
-        "solve_rate": 0.3333333333333333
+        "time_var": 0.0018143548669726356,
+        "viol_var": 3.555555555555556,
+        "solve_rate": 0.6666666666666666
       },
       {
         "instance_id": "medio_06",
-        "difficulty": "medio",
+        "difficulty": "medium",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.01464,
-          0.03011,
-          0.01961
+          0.02627,
+          0.02635,
+          0.02748
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 4.1568655152659567e-05,
+        "time_var": 3.069789763163432e-07,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
         "instance_id": "medio_07",
-        "difficulty": "medio",
-        "unique_boards": 2,
-        "varied": true,
-        "times": [
-          0.03817,
-          0.03125,
-          0.00446
-        ],
-        "violations": [
-          2,
-          0,
-          0
-        ],
-        "time_var": 0.00021130779453210836,
-        "viol_var": 0.888888888888889,
-        "solve_rate": 0.6666666666666666
-      },
-      {
-        "instance_id": "medio_08",
-        "difficulty": "medio",
+        "difficulty": "medium",
         "unique_boards": 1,
         "varied": false,
         "times": [
-          0.00589,
-          0.00584,
-          0.03084
+          0.03161,
+          0.03558,
+          0.02597
         ],
         "violations": [
           0,
           0,
           0
         ],
-        "time_var": 0.0001386731019867102,
+        "time_var": 1.5538852581780575e-05,
         "viol_var": 0.0,
         "solve_rate": 1.0
       },
       {
-        "instance_id": "medio_09",
-        "difficulty": "medio",
-        "unique_boards": 3,
-        "varied": true,
-        "times": [
-          0.03846,
-          0.01858,
-          0.03814
-        ],
-        "violations": [
-          1,
-          0,
-          4
-        ],
-        "time_var": 8.643083214650543e-05,
-        "viol_var": 2.888888888888889,
-        "solve_rate": 0.3333333333333333
-      },
-      {
-        "instance_id": "medio_10",
-        "difficulty": "medio",
+        "instance_id": "medio_08",
+        "difficulty": "medium",
         "unique_boards": 2,
         "varied": true,
         "times": [
-          0.03863,
-          0.0185,
-          0.01757
+          0.02798,
+          0.08991,
+          0.12697
         ],
         "violations": [
-          1,
+          0,
+          0,
+          6
+        ],
+        "time_var": 0.0016675538986121858,
+        "viol_var": 8.0,
+        "solve_rate": 0.6666666666666666
+      },
+      {
+        "instance_id": "medio_09",
+        "difficulty": "medium",
+        "unique_boards": 1,
+        "varied": false,
+        "times": [
+          0.0969,
+          0.02336,
+          0.02976
+        ],
+        "violations": [
+          0,
           0,
           0
         ],
-        "time_var": 9.440214811421591e-05,
-        "viol_var": 0.22222222222222224,
+        "time_var": 0.0011061927489583033,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "medio_10",
+        "difficulty": "medium",
+        "unique_boards": 2,
+        "varied": true,
+        "times": [
+          0.08651,
+          0.12794,
+          0.02118
+        ],
+        "violations": [
+          0,
+          4,
+          0
+        ],
+        "time_var": 0.0019311978755917798,
+        "viol_var": 3.555555555555556,
         "solve_rate": 0.6666666666666666
       },
       {
         "instance_id": "dificil_01",
-        "difficulty": "dificil",
+        "difficulty": "hard",
         "unique_boards": 3,
         "varied": true,
         "times": [
-          0.03896,
-          0.01745,
-          0.03031
+          0.02586,
+          0.02701,
+          0.13105
         ],
         "violations": [
-          1,
           0,
-          0
+          0,
+          4
         ],
-        "time_var": 7.814428484227225e-05,
-        "viol_var": 0.22222222222222224,
+        "time_var": 0.002432324689605743,
+        "viol_var": 3.555555555555556,
         "solve_rate": 0.6666666666666666
       },
       {
         "instance_id": "dificil_02",
-        "difficulty": "dificil",
-        "unique_boards": 3,
-        "varied": true,
+        "difficulty": "hard",
+        "unique_boards": 1,
+        "varied": false,
         "times": [
-          0.03907,
-          0.0386,
-          0.00638
+          0.08749,
+          0.03837,
+          0.03103
         ],
         "violations": [
-          4,
-          4,
-          0
-        ],
-        "time_var": 0.00023411801115119876,
-        "viol_var": 3.555555555555556,
-        "solve_rate": 0.3333333333333333
-      },
-      {
-        "instance_id": "dificil_03",
-        "difficulty": "dificil",
-        "unique_boards": 2,
-        "varied": true,
-        "times": [
-          0.03704,
-          0.0166,
-          0.00831
-        ],
-        "violations": [
-          4,
+          0,
           0,
           0
         ],
-        "time_var": 0.00014578515763733035,
-        "viol_var": 3.555555555555556,
+        "time_var": 0.0006281101804778201,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
+      },
+      {
+        "instance_id": "dificil_03",
+        "difficulty": "hard",
+        "unique_boards": 3,
+        "varied": true,
+        "times": [
+          0.08852,
+          0.12776,
+          0.09342
+        ],
+        "violations": [
+          0,
+          1,
+          0
+        ],
+        "time_var": 0.0003048246449056115,
+        "viol_var": 0.22222222222222224,
         "solve_rate": 0.6666666666666666
       },
       {
         "instance_id": "dificil_04",
-        "difficulty": "dificil",
+        "difficulty": "hard",
         "unique_boards": 3,
         "varied": true,
         "times": [
-          0.03888,
-          0.03913,
-          0.00725
+          0.02632,
+          0.02729,
+          0.02869
         ],
         "violations": [
-          4,
-          4,
+          0,
+          0,
           0
         ],
-        "time_var": 0.0002241178728452631,
-        "viol_var": 3.555555555555556,
-        "solve_rate": 0.3333333333333333
+        "time_var": 9.43597994974368e-07,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
       },
       {
         "instance_id": "dificil_05",
-        "difficulty": "dificil",
-        "unique_boards": 2,
+        "difficulty": "hard",
+        "unique_boards": 3,
         "varied": true,
         "times": [
-          0.02033,
-          0.0381,
-          0.00566
+          0.09555,
+          0.13064,
+          0.09421
         ],
         "violations": [
           0,
           4,
           0
         ],
-        "time_var": 0.00017589033423301014,
+        "time_var": 0.0002844005798420123,
         "viol_var": 3.555555555555556,
         "solve_rate": 0.6666666666666666
       },
       {
         "instance_id": "dificil_06",
-        "difficulty": "dificil",
-        "unique_boards": 3,
+        "difficulty": "hard",
+        "unique_boards": 2,
         "varied": true,
         "times": [
-          0.03902,
-          0.01902,
-          0.03206
+          0.03439,
+          0.08926,
+          0.02792
         ],
         "violations": [
-          4,
+          0,
           0,
           0
         ],
-        "time_var": 6.877368831096244e-05,
-        "viol_var": 3.555555555555556,
-        "solve_rate": 0.6666666666666666
+        "time_var": 0.0007572650900592653,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
       },
       {
         "instance_id": "dificil_07",
-        "difficulty": "dificil",
+        "difficulty": "hard",
         "unique_boards": 3,
         "varied": true,
         "times": [
-          0.03903,
-          0.03893,
-          0.01828
+          0.12712,
+          0.02687,
+          0.12861
         ],
         "violations": [
-          4,
-          4,
-          0
+          1,
+          0,
+          1
         ],
-        "time_var": 9.521776766775584e-05,
-        "viol_var": 3.555555555555556,
+        "time_var": 0.002267000914752045,
+        "viol_var": 0.22222222222222224,
         "solve_rate": 0.3333333333333333
       },
       {
         "instance_id": "dificil_08",
-        "difficulty": "dificil",
+        "difficulty": "hard",
         "unique_boards": 3,
         "varied": true,
         "times": [
-          0.03853,
-          0.00891,
-          0.03832
+          0.02759,
+          0.02431,
+          0.02699
         ],
         "violations": [
-          4,
           0,
-          1
+          0,
+          0
         ],
-        "time_var": 0.00019358815155689612,
-        "viol_var": 2.888888888888889,
-        "solve_rate": 0.3333333333333333
+        "time_var": 2.0338643526527575e-06,
+        "viol_var": 0.0,
+        "solve_rate": 1.0
       },
       {
         "instance_id": "dificil_09",
-        "difficulty": "dificil",
+        "difficulty": "hard",
         "unique_boards": 3,
         "varied": true,
         "times": [
-          0.03257,
-          0.02913,
-          0.03821
+          0.12948,
+          0.12751,
+          0.02159
         ],
         "violations": [
-          0,
-          0,
-          4
-        ],
-        "time_var": 1.3994363563407309e-05,
-        "viol_var": 3.555555555555556,
-        "solve_rate": 0.6666666666666666
-      },
-      {
-        "instance_id": "dificil_10",
-        "difficulty": "dificil",
-        "unique_boards": 3,
-        "varied": true,
-        "times": [
-          0.01672,
-          0.0432,
-          0.00572
-        ],
-        "violations": [
-          0,
+          1,
           1,
           0
         ],
-        "time_var": 0.0002473542292254662,
+        "time_var": 0.0025402760293060174,
         "viol_var": 0.22222222222222224,
-        "solve_rate": 0.6666666666666666
+        "solve_rate": 0.3333333333333333
+      },
+      {
+        "instance_id": "dificil_10",
+        "difficulty": "hard",
+        "unique_boards": 3,
+        "varied": true,
+        "times": [
+          0.02269,
+          0.13069,
+          0.12819
+        ],
+        "violations": [
+          0,
+          4,
+          1
+        ],
+        "time_var": 0.002533490288125277,
+        "viol_var": 2.888888888888889,
+        "solve_rate": 0.3333333333333333
       }
     ]
   },
@@ -2482,817 +2533,817 @@
       "degree": [
         {
           "instance_id": "facil_01",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2821,
-          "elapsed_time": 0.01929
+          "total_iterations": 5094,
+          "elapsed_time": 0.02754
         },
         {
           "instance_id": "facil_02",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 610,
-          "elapsed_time": 0.00522
+          "total_iterations": 4427,
+          "elapsed_time": 0.02387
         },
         {
           "instance_id": "facil_03",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2486,
-          "elapsed_time": 0.01697
+          "total_iterations": 4850,
+          "elapsed_time": 0.02601
         },
         {
           "instance_id": "facil_04",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 1023,
-          "elapsed_time": 0.00774
+          "total_iterations": 4344,
+          "elapsed_time": 0.02353
         },
         {
           "instance_id": "facil_05",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 927,
-          "elapsed_time": 0.00715
+          "total_iterations": 5094,
+          "elapsed_time": 0.02786
         },
         {
           "instance_id": "facil_06",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 918,
-          "elapsed_time": 0.00703
+          "total_iterations": 3857,
+          "elapsed_time": 0.02111
         },
         {
           "instance_id": "facil_07",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2656,
-          "elapsed_time": 0.01781
+          "total_iterations": 4676,
+          "elapsed_time": 0.02544
         },
         {
           "instance_id": "facil_08",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 738,
-          "elapsed_time": 0.00591
+          "total_iterations": 4275,
+          "elapsed_time": 0.02291
         },
         {
           "instance_id": "facil_09",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 739,
-          "elapsed_time": 0.00589
+          "total_iterations": 3886,
+          "elapsed_time": 0.02125
         },
         {
           "instance_id": "facil_10",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 747,
-          "elapsed_time": 0.00598
+          "total_iterations": 4344,
+          "elapsed_time": 0.02393
         },
         {
           "instance_id": "medio_01",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 1008,
-          "elapsed_time": 0.00772
+          "total_iterations": 5634,
+          "elapsed_time": 0.03025
         },
         {
           "instance_id": "medio_02",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 6896,
-          "elapsed_time": 0.04745
+          "total_iterations": 41931,
+          "elapsed_time": 0.22536
         },
         {
           "instance_id": "medio_03",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 14704,
-          "elapsed_time": 0.09773
+          "num_repairs": 0,
+          "total_iterations": 4147,
+          "elapsed_time": 0.02256
         },
         {
           "instance_id": "medio_04",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7094,
-          "elapsed_time": 0.05491
+          "num_repairs": 0,
+          "total_iterations": 4691,
+          "elapsed_time": 0.02512
         },
         {
           "instance_id": "medio_05",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 6843,
-          "elapsed_time": 0.04568
+          "num_repairs": 0,
+          "total_iterations": 4386,
+          "elapsed_time": 0.02391
         },
         {
           "instance_id": "medio_06",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2242,
-          "elapsed_time": 0.01512
+          "total_iterations": 4785,
+          "elapsed_time": 0.02627
         },
         {
           "instance_id": "medio_07",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 6746,
-          "elapsed_time": 0.04468
+          "num_repairs": 0,
+          "total_iterations": 5880,
+          "elapsed_time": 0.03161
         },
         {
           "instance_id": "medio_08",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 811,
-          "elapsed_time": 0.00634
+          "total_iterations": 5089,
+          "elapsed_time": 0.02798
         },
         {
           "instance_id": "medio_09",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 6783,
-          "elapsed_time": 0.04511
+          "num_repairs": 0,
+          "total_iterations": 17782,
+          "elapsed_time": 0.0969
         },
         {
           "instance_id": "medio_10",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7216,
-          "elapsed_time": 0.04745
+          "num_repairs": 0,
+          "total_iterations": 16206,
+          "elapsed_time": 0.08651
         },
         {
           "instance_id": "dificil_01",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 15369,
-          "elapsed_time": 0.0981
+          "num_repairs": 0,
+          "total_iterations": 4700,
+          "elapsed_time": 0.02586
         },
         {
           "instance_id": "dificil_02",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7008,
-          "elapsed_time": 0.04575
+          "num_repairs": 0,
+          "total_iterations": 16120,
+          "elapsed_time": 0.08749
         },
         {
           "instance_id": "dificil_03",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7270,
-          "elapsed_time": 0.04736
+          "num_repairs": 0,
+          "total_iterations": 16575,
+          "elapsed_time": 0.08852
         },
         {
           "instance_id": "dificil_04",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 15208,
-          "elapsed_time": 0.09679
+          "num_repairs": 0,
+          "total_iterations": 4701,
+          "elapsed_time": 0.02632
         },
         {
           "instance_id": "dificil_05",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 3072,
-          "elapsed_time": 0.01999
+          "total_iterations": 17152,
+          "elapsed_time": 0.09555
         },
         {
           "instance_id": "dificil_06",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 4,
-          "total_iterations": 28932,
-          "elapsed_time": 0.1856
+          "num_repairs": 0,
+          "total_iterations": 6109,
+          "elapsed_time": 0.03439
         },
         {
           "instance_id": "dificil_07",
-          "difficulty": "dificil",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 14679,
-          "elapsed_time": 0.0962
-        },
-        {
-          "instance_id": "dificil_08",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8836,
-          "elapsed_time": 0.05658
+          "total_iterations": 29487,
+          "elapsed_time": 0.1609
+        },
+        {
+          "instance_id": "dificil_08",
+          "difficulty": "hard",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 5088,
+          "elapsed_time": 0.02759
         },
         {
           "instance_id": "dificil_09",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 4949,
-          "elapsed_time": 0.03159
+          "num_repairs": 2,
+          "total_iterations": 52303,
+          "elapsed_time": 0.2893
         },
         {
           "instance_id": "dificil_10",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2615,
-          "elapsed_time": 0.0176
+          "total_iterations": 4207,
+          "elapsed_time": 0.02269
         }
       ],
       "random": [
         {
           "instance_id": "facil_01",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2821,
-          "elapsed_time": 0.02056
+          "total_iterations": 5094,
+          "elapsed_time": 0.02754
         },
         {
           "instance_id": "facil_02",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 610,
-          "elapsed_time": 0.00522
+          "total_iterations": 4427,
+          "elapsed_time": 0.02387
         },
         {
           "instance_id": "facil_03",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2486,
-          "elapsed_time": 0.01768
+          "total_iterations": 4850,
+          "elapsed_time": 0.02601
         },
         {
           "instance_id": "facil_04",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 1023,
-          "elapsed_time": 0.0091
+          "total_iterations": 4344,
+          "elapsed_time": 0.02353
         },
         {
           "instance_id": "facil_05",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 927,
-          "elapsed_time": 0.00719
+          "total_iterations": 5094,
+          "elapsed_time": 0.02786
         },
         {
           "instance_id": "facil_06",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 918,
-          "elapsed_time": 0.00827
+          "total_iterations": 3857,
+          "elapsed_time": 0.02111
         },
         {
           "instance_id": "facil_07",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2656,
-          "elapsed_time": 0.01893
+          "total_iterations": 4676,
+          "elapsed_time": 0.02544
         },
         {
           "instance_id": "facil_08",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 738,
-          "elapsed_time": 0.00603
+          "total_iterations": 4275,
+          "elapsed_time": 0.02291
         },
         {
           "instance_id": "facil_09",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 739,
-          "elapsed_time": 0.00674
+          "total_iterations": 3886,
+          "elapsed_time": 0.02125
         },
         {
           "instance_id": "facil_10",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 747,
-          "elapsed_time": 0.00616
+          "total_iterations": 4344,
+          "elapsed_time": 0.02393
         },
         {
           "instance_id": "medio_01",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 1008,
-          "elapsed_time": 0.00837
+          "total_iterations": 5634,
+          "elapsed_time": 0.03025
         },
         {
           "instance_id": "medio_02",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 10508,
-          "elapsed_time": 0.07423
+          "total_iterations": 41931,
+          "elapsed_time": 0.23039
         },
         {
           "instance_id": "medio_03",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 14704,
-          "elapsed_time": 0.10011
+          "num_repairs": 0,
+          "total_iterations": 4147,
+          "elapsed_time": 0.02256
         },
         {
           "instance_id": "medio_04",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7094,
-          "elapsed_time": 0.05002
+          "num_repairs": 0,
+          "total_iterations": 4691,
+          "elapsed_time": 0.02512
         },
         {
           "instance_id": "medio_05",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 6843,
-          "elapsed_time": 0.04767
+          "num_repairs": 0,
+          "total_iterations": 4386,
+          "elapsed_time": 0.02391
         },
         {
           "instance_id": "medio_06",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2242,
-          "elapsed_time": 0.01599
+          "total_iterations": 4785,
+          "elapsed_time": 0.02627
         },
         {
           "instance_id": "medio_07",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 6746,
-          "elapsed_time": 0.04637
+          "num_repairs": 0,
+          "total_iterations": 5880,
+          "elapsed_time": 0.03161
         },
         {
           "instance_id": "medio_08",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 811,
-          "elapsed_time": 0.00653
+          "total_iterations": 5089,
+          "elapsed_time": 0.02798
         },
         {
           "instance_id": "medio_09",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 6783,
-          "elapsed_time": 0.04742
+          "num_repairs": 0,
+          "total_iterations": 17782,
+          "elapsed_time": 0.0969
         },
         {
           "instance_id": "medio_10",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7216,
-          "elapsed_time": 0.05014
+          "num_repairs": 0,
+          "total_iterations": 16206,
+          "elapsed_time": 0.08651
         },
         {
           "instance_id": "dificil_01",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 15369,
-          "elapsed_time": 0.10407
+          "num_repairs": 0,
+          "total_iterations": 4700,
+          "elapsed_time": 0.02586
         },
         {
           "instance_id": "dificil_02",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7008,
-          "elapsed_time": 0.04693
+          "num_repairs": 0,
+          "total_iterations": 16120,
+          "elapsed_time": 0.08749
         },
         {
           "instance_id": "dificil_03",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 9097,
-          "elapsed_time": 0.05975
+          "num_repairs": 0,
+          "total_iterations": 16575,
+          "elapsed_time": 0.08852
         },
         {
           "instance_id": "dificil_04",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7499,
-          "elapsed_time": 0.05117
+          "num_repairs": 0,
+          "total_iterations": 4701,
+          "elapsed_time": 0.02632
         },
         {
           "instance_id": "dificil_05",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 3072,
-          "elapsed_time": 0.02066
+          "total_iterations": 17152,
+          "elapsed_time": 0.09555
         },
         {
           "instance_id": "dificil_06",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 20733,
-          "elapsed_time": 0.13642
+          "num_repairs": 0,
+          "total_iterations": 6109,
+          "elapsed_time": 0.03439
         },
         {
           "instance_id": "dificil_07",
-          "difficulty": "dificil",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 14679,
-          "elapsed_time": 0.0982
-        },
-        {
-          "instance_id": "dificil_08",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8836,
-          "elapsed_time": 0.05897
+          "total_iterations": 29487,
+          "elapsed_time": 0.15878
+        },
+        {
+          "instance_id": "dificil_08",
+          "difficulty": "hard",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 5088,
+          "elapsed_time": 0.02759
         },
         {
           "instance_id": "dificil_09",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 4949,
-          "elapsed_time": 0.03298
+          "num_repairs": 1,
+          "total_iterations": 29482,
+          "elapsed_time": 0.16131
         },
         {
           "instance_id": "dificil_10",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2615,
-          "elapsed_time": 0.01797
+          "total_iterations": 4207,
+          "elapsed_time": 0.02269
         }
       ],
       "greedy": [
         {
           "instance_id": "facil_01",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2821,
-          "elapsed_time": 0.01877
+          "total_iterations": 5094,
+          "elapsed_time": 0.02754
         },
         {
           "instance_id": "facil_02",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 610,
-          "elapsed_time": 0.00495
+          "total_iterations": 4427,
+          "elapsed_time": 0.02387
         },
         {
           "instance_id": "facil_03",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2486,
-          "elapsed_time": 0.0161
+          "total_iterations": 4850,
+          "elapsed_time": 0.02601
         },
         {
           "instance_id": "facil_04",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 1023,
-          "elapsed_time": 0.00732
+          "total_iterations": 4344,
+          "elapsed_time": 0.02353
         },
         {
           "instance_id": "facil_05",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 927,
-          "elapsed_time": 0.00677
+          "total_iterations": 5094,
+          "elapsed_time": 0.02786
         },
         {
           "instance_id": "facil_06",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 918,
-          "elapsed_time": 0.00669
+          "total_iterations": 3857,
+          "elapsed_time": 0.02111
         },
         {
           "instance_id": "facil_07",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2656,
-          "elapsed_time": 0.01749
+          "total_iterations": 4676,
+          "elapsed_time": 0.02544
         },
         {
           "instance_id": "facil_08",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 738,
-          "elapsed_time": 0.00565
+          "total_iterations": 4275,
+          "elapsed_time": 0.02291
         },
         {
           "instance_id": "facil_09",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 739,
-          "elapsed_time": 0.00563
+          "total_iterations": 3886,
+          "elapsed_time": 0.02125
         },
         {
           "instance_id": "facil_10",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 747,
-          "elapsed_time": 0.00568
+          "total_iterations": 4344,
+          "elapsed_time": 0.02393
         },
         {
           "instance_id": "medio_01",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 1008,
-          "elapsed_time": 0.00726
+          "total_iterations": 5634,
+          "elapsed_time": 0.03025
         },
         {
           "instance_id": "medio_02",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 6896,
-          "elapsed_time": 0.04573
+          "total_iterations": 41931,
+          "elapsed_time": 0.22839
         },
         {
           "instance_id": "medio_03",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 14704,
-          "elapsed_time": 0.09774
+          "num_repairs": 0,
+          "total_iterations": 4147,
+          "elapsed_time": 0.02256
         },
         {
           "instance_id": "medio_04",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7094,
-          "elapsed_time": 0.04699
+          "num_repairs": 0,
+          "total_iterations": 4691,
+          "elapsed_time": 0.02512
         },
         {
           "instance_id": "medio_05",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 6843,
-          "elapsed_time": 0.04595
+          "num_repairs": 0,
+          "total_iterations": 4386,
+          "elapsed_time": 0.02391
         },
         {
           "instance_id": "medio_06",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2242,
-          "elapsed_time": 0.0149
+          "total_iterations": 4785,
+          "elapsed_time": 0.02627
         },
         {
           "instance_id": "medio_07",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 6746,
-          "elapsed_time": 0.04545
+          "num_repairs": 0,
+          "total_iterations": 5880,
+          "elapsed_time": 0.03161
         },
         {
           "instance_id": "medio_08",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 811,
-          "elapsed_time": 0.00639
+          "total_iterations": 5089,
+          "elapsed_time": 0.02798
         },
         {
           "instance_id": "medio_09",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 6783,
-          "elapsed_time": 0.0459
+          "num_repairs": 0,
+          "total_iterations": 17782,
+          "elapsed_time": 0.0969
         },
         {
           "instance_id": "medio_10",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7216,
-          "elapsed_time": 0.04714
+          "num_repairs": 0,
+          "total_iterations": 16206,
+          "elapsed_time": 0.08651
         },
         {
           "instance_id": "dificil_01",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 15369,
-          "elapsed_time": 0.09838
+          "num_repairs": 0,
+          "total_iterations": 4700,
+          "elapsed_time": 0.02586
         },
         {
           "instance_id": "dificil_02",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7008,
-          "elapsed_time": 0.04644
+          "num_repairs": 0,
+          "total_iterations": 16120,
+          "elapsed_time": 0.08749
         },
         {
           "instance_id": "dificil_03",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7270,
-          "elapsed_time": 0.04786
+          "num_repairs": 0,
+          "total_iterations": 16575,
+          "elapsed_time": 0.08852
         },
         {
           "instance_id": "dificil_04",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 15208,
-          "elapsed_time": 0.09845
+          "num_repairs": 0,
+          "total_iterations": 4701,
+          "elapsed_time": 0.02632
         },
         {
           "instance_id": "dificil_05",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 3072,
-          "elapsed_time": 0.01946
+          "total_iterations": 17152,
+          "elapsed_time": 0.09555
         },
         {
           "instance_id": "dificil_06",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 4,
-          "total_iterations": 28932,
-          "elapsed_time": 0.1854
+          "num_repairs": 0,
+          "total_iterations": 6109,
+          "elapsed_time": 0.03439
         },
         {
           "instance_id": "dificil_07",
-          "difficulty": "dificil",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 14679,
-          "elapsed_time": 0.09456
-        },
-        {
-          "instance_id": "dificil_08",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8836,
-          "elapsed_time": 0.1936
+          "total_iterations": 29487,
+          "elapsed_time": 0.16099
+        },
+        {
+          "instance_id": "dificil_08",
+          "difficulty": "hard",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 5088,
+          "elapsed_time": 0.02759
         },
         {
           "instance_id": "dificil_09",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 4949,
-          "elapsed_time": 0.03256
+          "num_repairs": 2,
+          "total_iterations": 52303,
+          "elapsed_time": 0.28467
         },
         {
           "instance_id": "dificil_10",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 2615,
-          "elapsed_time": 0.01769
+          "total_iterations": 4207,
+          "elapsed_time": 0.02269
         }
       ]
     },
@@ -3300,817 +3351,817 @@
       "degree": [
         {
           "instance_id": "facil_01",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 80,
-          "elapsed_time": 1.61379
+          "total_iterations": 60,
+          "elapsed_time": 0.73902
         },
         {
           "instance_id": "facil_02",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 40,
-          "elapsed_time": 0.22555
+          "total_iterations": 50,
+          "elapsed_time": 0.20229
         },
         {
           "instance_id": "facil_03",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.27703
+          "total_iterations": 60,
+          "elapsed_time": 0.24181
         },
         {
           "instance_id": "facil_04",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 530,
-          "elapsed_time": 2.98374
+          "num_repairs": 0,
+          "total_iterations": 50,
+          "elapsed_time": 0.20261
         },
         {
           "instance_id": "facil_05",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.27749
+          "total_iterations": 60,
+          "elapsed_time": 0.25323
         },
         {
           "instance_id": "facil_06",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 40,
-          "elapsed_time": 0.22092
+          "elapsed_time": 0.16379
         },
         {
           "instance_id": "facil_07",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 80,
-          "elapsed_time": 0.44395
+          "total_iterations": 60,
+          "elapsed_time": 0.24173
         },
         {
           "instance_id": "facil_08",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.28024
+          "total_iterations": 60,
+          "elapsed_time": 0.24257
         },
         {
           "instance_id": "facil_09",
-          "difficulty": "facil",
+          "difficulty": "easy",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.25102
+        },
+        {
+          "instance_id": "facil_10",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 50,
-          "elapsed_time": 0.27394
-        },
-        {
-          "instance_id": "facil_10",
-          "difficulty": "facil",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 60,
-          "elapsed_time": 0.33025
+          "elapsed_time": 0.2039
         },
         {
           "instance_id": "medio_01",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 60,
-          "elapsed_time": 0.32217
+          "elapsed_time": 0.24006
         },
         {
           "instance_id": "medio_02",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 60,
-          "elapsed_time": 0.32086
+          "elapsed_time": 0.24873
         },
         {
           "instance_id": "medio_03",
-          "difficulty": "medio",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 70,
-          "elapsed_time": 0.37589
-        },
-        {
-          "instance_id": "medio_04",
-          "difficulty": "medio",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 280,
-          "elapsed_time": 1.5491
-        },
-        {
-          "instance_id": "medio_05",
-          "difficulty": "medio",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 40,
-          "elapsed_time": 0.2158
-        },
-        {
-          "instance_id": "medio_06",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 60,
-          "elapsed_time": 0.32531
+          "elapsed_time": 0.24297
+        },
+        {
+          "instance_id": "medio_04",
+          "difficulty": "medium",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 120,
+          "elapsed_time": 0.48149
+        },
+        {
+          "instance_id": "medio_05",
+          "difficulty": "medium",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.2407
+        },
+        {
+          "instance_id": "medio_06",
+          "difficulty": "medium",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.24063
         },
         {
           "instance_id": "medio_07",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 30,
-          "elapsed_time": 0.16753
+          "elapsed_time": 0.12246
         },
         {
           "instance_id": "medio_08",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 830,
-          "elapsed_time": 4.47677
+          "num_repairs": 0,
+          "total_iterations": 80,
+          "elapsed_time": 0.32694
         },
         {
           "instance_id": "medio_09",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 540,
-          "elapsed_time": 2.89404
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.24542
         },
         {
           "instance_id": "medio_10",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 310,
-          "elapsed_time": 1.59375
+          "num_repairs": 0,
+          "total_iterations": 50,
+          "elapsed_time": 0.20101
         },
         {
           "instance_id": "dificil_01",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 100,
-          "elapsed_time": 0.52549
+          "total_iterations": 80,
+          "elapsed_time": 0.31951
         },
         {
           "instance_id": "dificil_02",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.24598
+          "total_iterations": 110,
+          "elapsed_time": 0.44628
         },
         {
           "instance_id": "dificil_03",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 300,
-          "elapsed_time": 1.61417
+          "num_repairs": 0,
+          "total_iterations": 130,
+          "elapsed_time": 0.53576
         },
         {
           "instance_id": "dificil_04",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 100,
-          "elapsed_time": 0.54683
+          "total_iterations": 230,
+          "elapsed_time": 0.94655
         },
         {
           "instance_id": "dificil_05",
-          "difficulty": "dificil",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 600,
-          "elapsed_time": 2.95371
-        },
-        {
-          "instance_id": "dificil_06",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.2733
+          "total_iterations": 120,
+          "elapsed_time": 0.5276
+        },
+        {
+          "instance_id": "dificil_06",
+          "difficulty": "hard",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.25721
         },
         {
           "instance_id": "dificil_07",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 90,
-          "elapsed_time": 0.48884
+          "elapsed_time": 0.36433
         },
         {
           "instance_id": "dificil_08",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.27199
+          "total_iterations": 160,
+          "elapsed_time": 0.64234
         },
         {
           "instance_id": "dificil_09",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 630,
-          "elapsed_time": 3.10451
+          "num_repairs": 0,
+          "total_iterations": 130,
+          "elapsed_time": 0.53383
         },
         {
           "instance_id": "dificil_10",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 320,
-          "elapsed_time": 1.72158
+          "num_repairs": 0,
+          "total_iterations": 150,
+          "elapsed_time": 0.6017
         }
       ],
       "random": [
         {
           "instance_id": "facil_01",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 80,
-          "elapsed_time": 1.61379
+          "total_iterations": 60,
+          "elapsed_time": 0.73902
         },
         {
           "instance_id": "facil_02",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 40,
-          "elapsed_time": 0.22555
+          "total_iterations": 50,
+          "elapsed_time": 0.20229
         },
         {
           "instance_id": "facil_03",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.27703
+          "total_iterations": 60,
+          "elapsed_time": 0.24181
         },
         {
           "instance_id": "facil_04",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 530,
-          "elapsed_time": 2.96111
+          "num_repairs": 0,
+          "total_iterations": 50,
+          "elapsed_time": 0.20261
         },
         {
           "instance_id": "facil_05",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.27749
+          "total_iterations": 60,
+          "elapsed_time": 0.25323
         },
         {
           "instance_id": "facil_06",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 40,
-          "elapsed_time": 0.22092
+          "elapsed_time": 0.16379
         },
         {
           "instance_id": "facil_07",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 80,
-          "elapsed_time": 0.44395
+          "total_iterations": 60,
+          "elapsed_time": 0.24173
         },
         {
           "instance_id": "facil_08",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.28024
+          "total_iterations": 60,
+          "elapsed_time": 0.24257
         },
         {
           "instance_id": "facil_09",
-          "difficulty": "facil",
+          "difficulty": "easy",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.25102
+        },
+        {
+          "instance_id": "facil_10",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 50,
-          "elapsed_time": 0.27394
-        },
-        {
-          "instance_id": "facil_10",
-          "difficulty": "facil",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 60,
-          "elapsed_time": 0.33025
+          "elapsed_time": 0.2039
         },
         {
           "instance_id": "medio_01",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 60,
-          "elapsed_time": 0.32217
+          "elapsed_time": 0.24006
         },
         {
           "instance_id": "medio_02",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 60,
-          "elapsed_time": 0.32086
+          "elapsed_time": 0.24873
         },
         {
           "instance_id": "medio_03",
-          "difficulty": "medio",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 70,
-          "elapsed_time": 0.37589
-        },
-        {
-          "instance_id": "medio_04",
-          "difficulty": "medio",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 280,
-          "elapsed_time": 1.56498
-        },
-        {
-          "instance_id": "medio_05",
-          "difficulty": "medio",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 40,
-          "elapsed_time": 0.2158
-        },
-        {
-          "instance_id": "medio_06",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 60,
-          "elapsed_time": 0.32531
+          "elapsed_time": 0.24297
+        },
+        {
+          "instance_id": "medio_04",
+          "difficulty": "medium",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 120,
+          "elapsed_time": 0.48149
+        },
+        {
+          "instance_id": "medio_05",
+          "difficulty": "medium",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.2407
+        },
+        {
+          "instance_id": "medio_06",
+          "difficulty": "medium",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.24063
         },
         {
           "instance_id": "medio_07",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 30,
-          "elapsed_time": 0.16753
+          "elapsed_time": 0.12246
         },
         {
           "instance_id": "medio_08",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 580,
-          "elapsed_time": 3.14161
+          "num_repairs": 0,
+          "total_iterations": 80,
+          "elapsed_time": 0.32694
         },
         {
           "instance_id": "medio_09",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 800,
-          "elapsed_time": 4.24845
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.24542
         },
         {
           "instance_id": "medio_10",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 310,
-          "elapsed_time": 1.70861
+          "num_repairs": 0,
+          "total_iterations": 50,
+          "elapsed_time": 0.20101
         },
         {
           "instance_id": "dificil_01",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 100,
-          "elapsed_time": 0.52549
+          "total_iterations": 80,
+          "elapsed_time": 0.31951
         },
         {
           "instance_id": "dificil_02",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.24598
+          "total_iterations": 110,
+          "elapsed_time": 0.44628
         },
         {
           "instance_id": "dificil_03",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 300,
-          "elapsed_time": 1.51205
+          "num_repairs": 0,
+          "total_iterations": 130,
+          "elapsed_time": 0.53576
         },
         {
           "instance_id": "dificil_04",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 100,
-          "elapsed_time": 0.54683
+          "total_iterations": 230,
+          "elapsed_time": 0.94655
         },
         {
           "instance_id": "dificil_05",
-          "difficulty": "dificil",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 600,
-          "elapsed_time": 2.97676
-        },
-        {
-          "instance_id": "dificil_06",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.2733
+          "total_iterations": 120,
+          "elapsed_time": 0.5276
+        },
+        {
+          "instance_id": "dificil_06",
+          "difficulty": "hard",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.25721
         },
         {
           "instance_id": "dificil_07",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 90,
-          "elapsed_time": 0.48884
+          "elapsed_time": 0.36433
         },
         {
           "instance_id": "dificil_08",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.27199
+          "total_iterations": 160,
+          "elapsed_time": 0.64234
         },
         {
           "instance_id": "dificil_09",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 630,
-          "elapsed_time": 3.12451
+          "num_repairs": 0,
+          "total_iterations": 130,
+          "elapsed_time": 0.53383
         },
         {
           "instance_id": "dificil_10",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 320,
-          "elapsed_time": 1.85868
+          "num_repairs": 0,
+          "total_iterations": 150,
+          "elapsed_time": 0.6017
         }
       ],
       "greedy": [
         {
           "instance_id": "facil_01",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 80,
-          "elapsed_time": 1.61379
+          "total_iterations": 60,
+          "elapsed_time": 0.73902
         },
         {
           "instance_id": "facil_02",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 40,
-          "elapsed_time": 0.22555
+          "total_iterations": 50,
+          "elapsed_time": 0.20229
         },
         {
           "instance_id": "facil_03",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.27703
+          "total_iterations": 60,
+          "elapsed_time": 0.24181
         },
         {
           "instance_id": "facil_04",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 530,
-          "elapsed_time": 2.76065
+          "num_repairs": 0,
+          "total_iterations": 50,
+          "elapsed_time": 0.20261
         },
         {
           "instance_id": "facil_05",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.27749
+          "total_iterations": 60,
+          "elapsed_time": 0.25323
         },
         {
           "instance_id": "facil_06",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 40,
-          "elapsed_time": 0.22092
+          "elapsed_time": 0.16379
         },
         {
           "instance_id": "facil_07",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 80,
-          "elapsed_time": 0.44395
+          "total_iterations": 60,
+          "elapsed_time": 0.24173
         },
         {
           "instance_id": "facil_08",
-          "difficulty": "facil",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.28024
+          "total_iterations": 60,
+          "elapsed_time": 0.24257
         },
         {
           "instance_id": "facil_09",
-          "difficulty": "facil",
+          "difficulty": "easy",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.25102
+        },
+        {
+          "instance_id": "facil_10",
+          "difficulty": "easy",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 50,
-          "elapsed_time": 0.27394
-        },
-        {
-          "instance_id": "facil_10",
-          "difficulty": "facil",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 60,
-          "elapsed_time": 0.33025
+          "elapsed_time": 0.2039
         },
         {
           "instance_id": "medio_01",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 60,
-          "elapsed_time": 0.32217
+          "elapsed_time": 0.24006
         },
         {
           "instance_id": "medio_02",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 60,
-          "elapsed_time": 0.32086
+          "elapsed_time": 0.24873
         },
         {
           "instance_id": "medio_03",
-          "difficulty": "medio",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 70,
-          "elapsed_time": 0.37589
-        },
-        {
-          "instance_id": "medio_04",
-          "difficulty": "medio",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 280,
-          "elapsed_time": 1.50461
-        },
-        {
-          "instance_id": "medio_05",
-          "difficulty": "medio",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 0,
-          "total_iterations": 40,
-          "elapsed_time": 0.2158
-        },
-        {
-          "instance_id": "medio_06",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 60,
-          "elapsed_time": 0.32531
+          "elapsed_time": 0.24297
+        },
+        {
+          "instance_id": "medio_04",
+          "difficulty": "medium",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 120,
+          "elapsed_time": 0.48149
+        },
+        {
+          "instance_id": "medio_05",
+          "difficulty": "medium",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.2407
+        },
+        {
+          "instance_id": "medio_06",
+          "difficulty": "medium",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.24063
         },
         {
           "instance_id": "medio_07",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 30,
-          "elapsed_time": 0.16753
+          "elapsed_time": 0.12246
         },
         {
           "instance_id": "medio_08",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 830,
-          "elapsed_time": 4.4604
+          "num_repairs": 0,
+          "total_iterations": 80,
+          "elapsed_time": 0.32694
         },
         {
           "instance_id": "medio_09",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 540,
-          "elapsed_time": 2.92249
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.24542
         },
         {
           "instance_id": "medio_10",
-          "difficulty": "medio",
+          "difficulty": "medium",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 310,
-          "elapsed_time": 1.68868
+          "num_repairs": 0,
+          "total_iterations": 50,
+          "elapsed_time": 0.20101
         },
         {
           "instance_id": "dificil_01",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 100,
-          "elapsed_time": 0.52549
+          "total_iterations": 80,
+          "elapsed_time": 0.31951
         },
         {
           "instance_id": "dificil_02",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.24598
+          "total_iterations": 110,
+          "elapsed_time": 0.44628
         },
         {
           "instance_id": "dificil_03",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 300,
-          "elapsed_time": 1.59572
+          "num_repairs": 0,
+          "total_iterations": 130,
+          "elapsed_time": 0.53576
         },
         {
           "instance_id": "dificil_04",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 100,
-          "elapsed_time": 0.54683
+          "total_iterations": 230,
+          "elapsed_time": 0.94655
         },
         {
           "instance_id": "dificil_05",
-          "difficulty": "dificil",
-          "solved": true,
-          "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 600,
-          "elapsed_time": 3.12462
-        },
-        {
-          "instance_id": "dificil_06",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.2733
+          "total_iterations": 120,
+          "elapsed_time": 0.5276
+        },
+        {
+          "instance_id": "dificil_06",
+          "difficulty": "hard",
+          "solved": true,
+          "violations": 0,
+          "num_repairs": 0,
+          "total_iterations": 60,
+          "elapsed_time": 0.25721
         },
         {
           "instance_id": "dificil_07",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
           "total_iterations": 90,
-          "elapsed_time": 0.48884
+          "elapsed_time": 0.36433
         },
         {
           "instance_id": "dificil_08",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
           "num_repairs": 0,
-          "total_iterations": 50,
-          "elapsed_time": 0.27199
+          "total_iterations": 160,
+          "elapsed_time": 0.64234
         },
         {
           "instance_id": "dificil_09",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 630,
-          "elapsed_time": 3.30845
+          "num_repairs": 0,
+          "total_iterations": 130,
+          "elapsed_time": 0.53383
         },
         {
           "instance_id": "dificil_10",
-          "difficulty": "dificil",
+          "difficulty": "hard",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 320,
-          "elapsed_time": 1.69742
+          "num_repairs": 0,
+          "total_iterations": 150,
+          "elapsed_time": 0.6017
         }
       ]
     }
@@ -4122,81 +4173,81 @@
           "instance_id": "inconsistente_01",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7041,
-          "elapsed_time": 0.04612
+          "num_repairs": 2,
+          "total_iterations": 53360,
+          "elapsed_time": 0.29256
         },
         {
           "instance_id": "inconsistente_02",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 14847,
-          "elapsed_time": 0.09522
+          "num_repairs": 1,
+          "total_iterations": 28831,
+          "elapsed_time": 0.15546
         },
         {
           "instance_id": "inconsistente_03",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8583,
-          "elapsed_time": 0.05758
+          "total_iterations": 40948,
+          "elapsed_time": 0.21929
         },
         {
           "instance_id": "inconsistente_04",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 19011,
-          "elapsed_time": 0.12766
+          "num_repairs": 1,
+          "total_iterations": 41071,
+          "elapsed_time": 0.21958
         },
         {
           "instance_id": "inconsistente_05",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 6968,
-          "elapsed_time": 0.04616
+          "total_iterations": 29192,
+          "elapsed_time": 0.15875
         },
         {
           "instance_id": "inconsistente_06",
           "solved": true,
           "violations": 0,
-          "num_repairs": 4,
-          "total_iterations": 27439,
-          "elapsed_time": 0.17387
+          "num_repairs": 1,
+          "total_iterations": 29583,
+          "elapsed_time": 0.1599
         },
         {
           "instance_id": "inconsistente_07",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8537,
-          "elapsed_time": 0.05698
+          "total_iterations": 29033,
+          "elapsed_time": 0.15679
         },
         {
           "instance_id": "inconsistente_08",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 12940,
-          "elapsed_time": 0.08499
+          "num_repairs": 1,
+          "total_iterations": 39789,
+          "elapsed_time": 0.21353
         },
         {
           "instance_id": "inconsistente_09",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8789,
-          "elapsed_time": 0.05913
+          "total_iterations": 27516,
+          "elapsed_time": 0.14933
         },
         {
           "instance_id": "inconsistente_10",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8475,
-          "elapsed_time": 0.05605
+          "total_iterations": 28243,
+          "elapsed_time": 0.16133
         }
       ],
       "random": [
@@ -4204,81 +4255,81 @@
           "instance_id": "inconsistente_01",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7041,
-          "elapsed_time": 0.04773
+          "num_repairs": 2,
+          "total_iterations": 53780,
+          "elapsed_time": 0.28958
         },
         {
           "instance_id": "inconsistente_02",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 10508,
-          "elapsed_time": 0.06911
+          "total_iterations": 28831,
+          "elapsed_time": 0.1604
         },
         {
           "instance_id": "inconsistente_03",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 8583,
-          "elapsed_time": 0.0577
+          "num_repairs": 2,
+          "total_iterations": 53932,
+          "elapsed_time": 0.29202
         },
         {
           "instance_id": "inconsistente_04",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 19011,
-          "elapsed_time": 0.12061
+          "num_repairs": 1,
+          "total_iterations": 41071,
+          "elapsed_time": 0.22787
         },
         {
           "instance_id": "inconsistente_05",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 6968,
-          "elapsed_time": 0.04556
+          "num_repairs": 2,
+          "total_iterations": 53468,
+          "elapsed_time": 0.28725
         },
         {
           "instance_id": "inconsistente_06",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 20956,
-          "elapsed_time": 0.1327
+          "num_repairs": 1,
+          "total_iterations": 29583,
+          "elapsed_time": 0.16098
         },
         {
           "instance_id": "inconsistente_07",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8537,
-          "elapsed_time": 0.0569
+          "total_iterations": 29033,
+          "elapsed_time": 0.1568
         },
         {
           "instance_id": "inconsistente_08",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 12703,
-          "elapsed_time": 0.08225
+          "num_repairs": 3,
+          "total_iterations": 77364,
+          "elapsed_time": 0.41172
         },
         {
           "instance_id": "inconsistente_09",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 8789,
-          "elapsed_time": 0.0589
+          "num_repairs": 2,
+          "total_iterations": 52347,
+          "elapsed_time": 0.28203
         },
         {
           "instance_id": "inconsistente_10",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8475,
-          "elapsed_time": 0.05397
+          "total_iterations": 28243,
+          "elapsed_time": 0.15332
         }
       ],
       "greedy": [
@@ -4286,81 +4337,81 @@
           "instance_id": "inconsistente_01",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 7041,
-          "elapsed_time": 0.04855
+          "num_repairs": 2,
+          "total_iterations": 53360,
+          "elapsed_time": 0.29124
         },
         {
           "instance_id": "inconsistente_02",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 14847,
-          "elapsed_time": 0.10327
+          "num_repairs": 1,
+          "total_iterations": 28831,
+          "elapsed_time": 0.15723
         },
         {
           "instance_id": "inconsistente_03",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8583,
-          "elapsed_time": 0.05812
+          "total_iterations": 40948,
+          "elapsed_time": 0.22413
         },
         {
           "instance_id": "inconsistente_04",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 19011,
-          "elapsed_time": 0.12805
+          "num_repairs": 1,
+          "total_iterations": 41071,
+          "elapsed_time": 0.22135
         },
         {
           "instance_id": "inconsistente_05",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 6968,
-          "elapsed_time": 0.05056
+          "total_iterations": 29192,
+          "elapsed_time": 0.16227
         },
         {
           "instance_id": "inconsistente_06",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 20956,
-          "elapsed_time": 0.14508
+          "num_repairs": 1,
+          "total_iterations": 29583,
+          "elapsed_time": 0.16034
         },
         {
           "instance_id": "inconsistente_07",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8537,
-          "elapsed_time": 0.05659
+          "total_iterations": 29033,
+          "elapsed_time": 0.15797
         },
         {
           "instance_id": "inconsistente_08",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 12940,
-          "elapsed_time": 0.08566
+          "num_repairs": 1,
+          "total_iterations": 39789,
+          "elapsed_time": 0.21487
         },
         {
           "instance_id": "inconsistente_09",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8789,
-          "elapsed_time": 0.0589
+          "total_iterations": 27516,
+          "elapsed_time": 0.15705
         },
         {
           "instance_id": "inconsistente_10",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 8475,
-          "elapsed_time": 0.05692
+          "total_iterations": 28243,
+          "elapsed_time": 0.15513
         }
       ]
     },
@@ -4371,16 +4422,16 @@
           "solved": true,
           "violations": 0,
           "num_repairs": 2,
-          "total_iterations": 570,
-          "elapsed_time": 3.09676
+          "total_iterations": 670,
+          "elapsed_time": 2.6805
         },
         {
           "instance_id": "inconsistente_02",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 290,
-          "elapsed_time": 1.57785
+          "total_iterations": 280,
+          "elapsed_time": 1.11406
         },
         {
           "instance_id": "inconsistente_03",
@@ -4388,63 +4439,63 @@
           "violations": 0,
           "num_repairs": 1,
           "total_iterations": 310,
-          "elapsed_time": 1.72318
+          "elapsed_time": 1.23531
         },
         {
           "instance_id": "inconsistente_04",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 280,
-          "elapsed_time": 1.5581
+          "total_iterations": 320,
+          "elapsed_time": 1.28149
         },
         {
           "instance_id": "inconsistente_05",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 290,
-          "elapsed_time": 1.5696
+          "total_iterations": 310,
+          "elapsed_time": 1.2419
         },
         {
           "instance_id": "inconsistente_06",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 310,
-          "elapsed_time": 1.73503
+          "total_iterations": 320,
+          "elapsed_time": 1.27339
         },
         {
           "instance_id": "inconsistente_07",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 290,
-          "elapsed_time": 1.5443
+          "total_iterations": 300,
+          "elapsed_time": 1.19996
         },
         {
           "instance_id": "inconsistente_08",
-          "solved": false,
-          "violations": 4,
+          "solved": true,
+          "violations": 0,
           "num_repairs": 3,
-          "total_iterations": 1000,
-          "elapsed_time": 5.53091
+          "total_iterations": 880,
+          "elapsed_time": 3.50466
         },
         {
           "instance_id": "inconsistente_09",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 540,
-          "elapsed_time": 2.84883
+          "num_repairs": 1,
+          "total_iterations": 320,
+          "elapsed_time": 1.29664
         },
         {
           "instance_id": "inconsistente_10",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 570,
-          "elapsed_time": 2.9827
+          "num_repairs": 1,
+          "total_iterations": 320,
+          "elapsed_time": 1.31167
         }
       ],
       "random": [
@@ -4453,80 +4504,80 @@
           "solved": true,
           "violations": 0,
           "num_repairs": 2,
-          "total_iterations": 570,
-          "elapsed_time": 3.21582
+          "total_iterations": 670,
+          "elapsed_time": 2.78615
         },
         {
           "instance_id": "inconsistente_02",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 290,
-          "elapsed_time": 1.54724
+          "total_iterations": 280,
+          "elapsed_time": 1.14319
         },
         {
           "instance_id": "inconsistente_03",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 310,
-          "elapsed_time": 1.66987
+          "num_repairs": 2,
+          "total_iterations": 570,
+          "elapsed_time": 2.30842
         },
         {
           "instance_id": "inconsistente_04",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 280,
-          "elapsed_time": 1.48841
+          "total_iterations": 320,
+          "elapsed_time": 1.28804
         },
         {
           "instance_id": "inconsistente_05",
           "solved": true,
           "violations": 0,
-          "num_repairs": 1,
-          "total_iterations": 290,
-          "elapsed_time": 1.52325
+          "num_repairs": 2,
+          "total_iterations": 610,
+          "elapsed_time": 2.47831
         },
         {
           "instance_id": "inconsistente_06",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 310,
-          "elapsed_time": 1.70945
+          "total_iterations": 320,
+          "elapsed_time": 1.3075
         },
         {
           "instance_id": "inconsistente_07",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 290,
-          "elapsed_time": 1.56646
+          "total_iterations": 300,
+          "elapsed_time": 1.19886
         },
         {
           "instance_id": "inconsistente_08",
           "solved": true,
           "violations": 0,
           "num_repairs": 2,
-          "total_iterations": 540,
-          "elapsed_time": 2.93971
+          "total_iterations": 630,
+          "elapsed_time": 2.52022
         },
         {
           "instance_id": "inconsistente_09",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 800,
-          "elapsed_time": 4.25909
+          "num_repairs": 2,
+          "total_iterations": 610,
+          "elapsed_time": 2.4735
         },
         {
           "instance_id": "inconsistente_10",
           "solved": true,
           "violations": 0,
-          "num_repairs": 3,
-          "total_iterations": 790,
-          "elapsed_time": 4.11315
+          "num_repairs": 1,
+          "total_iterations": 320,
+          "elapsed_time": 1.3011
         }
       ],
       "greedy": [
@@ -4535,16 +4586,16 @@
           "solved": true,
           "violations": 0,
           "num_repairs": 2,
-          "total_iterations": 570,
-          "elapsed_time": 3.03863
+          "total_iterations": 670,
+          "elapsed_time": 2.77377
         },
         {
           "instance_id": "inconsistente_02",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 290,
-          "elapsed_time": 1.55248
+          "total_iterations": 280,
+          "elapsed_time": 1.12686
         },
         {
           "instance_id": "inconsistente_03",
@@ -4552,63 +4603,63 @@
           "violations": 0,
           "num_repairs": 1,
           "total_iterations": 310,
-          "elapsed_time": 1.66256
+          "elapsed_time": 1.25229
         },
         {
           "instance_id": "inconsistente_04",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 280,
-          "elapsed_time": 1.46522
+          "total_iterations": 320,
+          "elapsed_time": 1.28897
         },
         {
           "instance_id": "inconsistente_05",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 290,
-          "elapsed_time": 1.63237
+          "total_iterations": 310,
+          "elapsed_time": 1.24348
         },
         {
           "instance_id": "inconsistente_06",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 310,
-          "elapsed_time": 1.70163
+          "total_iterations": 320,
+          "elapsed_time": 1.27972
         },
         {
           "instance_id": "inconsistente_07",
           "solved": true,
           "violations": 0,
           "num_repairs": 1,
-          "total_iterations": 290,
-          "elapsed_time": 1.57533
+          "total_iterations": 300,
+          "elapsed_time": 1.20187
         },
         {
           "instance_id": "inconsistente_08",
-          "solved": false,
-          "violations": 4,
+          "solved": true,
+          "violations": 0,
           "num_repairs": 3,
-          "total_iterations": 1000,
-          "elapsed_time": 5.30475
+          "total_iterations": 880,
+          "elapsed_time": 3.53688
         },
         {
           "instance_id": "inconsistente_09",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 540,
-          "elapsed_time": 2.96665
+          "num_repairs": 1,
+          "total_iterations": 320,
+          "elapsed_time": 1.29086
         },
         {
           "instance_id": "inconsistente_10",
           "solved": true,
           "violations": 0,
-          "num_repairs": 2,
-          "total_iterations": 570,
-          "elapsed_time": 3.09884
+          "num_repairs": 1,
+          "total_iterations": 320,
+          "elapsed_time": 1.28725
         }
       ]
     }
@@ -4616,7 +4667,7 @@
   "generative_demo": {
     "initial_board": [
       [
-        1,
+        0,
         0,
         0,
         0
@@ -4641,24 +4692,24 @@
       ]
     ],
     "n_samples_drawn": 15,
-    "unique_valid_solutions": 10,
+    "unique_valid_solutions": 15,
     "sample_solutions": [
       [
         [
           1,
-          4,
+          2,
           3,
+          4
+        ],
+        [
+          3,
+          4,
+          1,
           2
         ],
         [
           2,
           3,
-          1,
-          4
-        ],
-        [
-          3,
-          2,
           4,
           1
         ],
@@ -4672,19 +4723,45 @@
       [
         [
           1,
-          2,
-          3,
-          4
-        ],
-        [
           4,
           3,
-          1,
           2
         ],
         [
+          2,
           3,
           4,
+          1
+        ],
+        [
+          4,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          1,
+          4
+        ]
+      ],
+      [
+        [
+          3,
+          2,
+          1,
+          4
+        ],
+        [
+          1,
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          3,
           2,
           1
         ],
@@ -4697,16 +4774,16 @@
       ],
       [
         [
+          3,
+          2,
+          4,
+          1
+        ],
+        [
           1,
           4,
           2,
           3
-        ],
-        [
-          2,
-          3,
-          1,
-          4
         ],
         [
           4,
@@ -4715,36 +4792,10 @@
           2
         ],
         [
-          3,
           2,
-          4,
-          1
-        ]
-      ],
-      [
-        [
+          3,
           1,
-          2,
-          4,
-          3
-        ],
-        [
-          4,
-          3,
-          2,
-          1
-        ],
-        [
-          2,
-          1,
-          3,
           4
-        ],
-        [
-          3,
-          4,
-          1,
-          2
         ]
       ]
     ]
@@ -4784,7 +4835,7 @@
         [
           0,
           0,
-          2,
+          0,
           3
         ],
         [
@@ -4833,80 +4884,130 @@
         ]
       ],
       "solved": true,
-      "num_repairs": 1,
-      "reset_cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "elapsed_time": 0.04744,
-      "repair_trace": [
+      "num_repairs": 2,
+      "elapsed_time": 0.28592,
+      "history": [
         {
-          "iteration": 1,
-          "violations": 1,
+          "iter": 1,
+          "n_viol": 8,
           "violations_by_rule": {
             "R1": 0,
-            "R2": 0,
-            "R3": 0,
+            "R2": 4,
+            "R3": 4,
             "R4": 0,
-            "R5": 1
+            "R5": 0
           },
-          "reset_cell": [
-            0,
-            0
+          "reset_cells": [
+            [
+              1,
+              3
+            ]
           ],
-          "old_value": 2,
-          "solver_iterations": 6000,
-          "solver_time": 0.03844,
+          "old_values": [
+            2
+          ],
+          "solver_iters": 24000,
+          "solver_time": 0.12818,
           "solver_trace": [
-            {
-              "step": 0.0,
-              "temp": 2.5,
-              "energy": 21.0,
-              "violations": 21.0
-            },
-            {
-              "step": 1000.0,
-              "temp": 0.4472,
-              "energy": 6.0,
-              "violations": 6.0
-            },
-            {
-              "step": 2000.0,
-              "temp": 1.875,
-              "energy": 6.0,
-              "violations": 6.0
-            },
-            {
-              "step": 3000.0,
-              "temp": 0.3354,
-              "energy": 8.0,
-              "violations": 8.0
-            },
-            {
-              "step": 4000.0,
-              "temp": 1.875,
-              "energy": 8.0,
-              "violations": 8.0
-            },
-            {
-              "step": 5000.0,
-              "temp": 0.3354,
-              "energy": 8.0,
-              "violations": 8.0
-            },
-            {
-              "step": 6000.0,
-              "temp": 1.875,
-              "energy": 8.0,
-              "violations": 8.0
-            }
+            [
+              0,
+              340.0,
+              34
+            ],
+            [
+              2000,
+              360.0,
+              36
+            ],
+            [
+              4000,
+              220.0,
+              22
+            ],
+            [
+              6000,
+              100.0,
+              10
+            ],
+            [
+              8000,
+              80.0,
+              8
+            ],
+            [
+              10000,
+              80.0,
+              8
+            ],
+            [
+              12000,
+              80.0,
+              8
+            ]
           ]
         },
         {
-          "iteration": 2,
-          "violations": 0,
+          "iter": 2,
+          "n_viol": 6,
+          "violations_by_rule": {
+            "R1": 0,
+            "R2": 2,
+            "R3": 2,
+            "R4": 2,
+            "R5": 0
+          },
+          "reset_cells": [
+            [
+              1,
+              1
+            ]
+          ],
+          "old_values": [
+            2
+          ],
+          "solver_iters": 24000,
+          "solver_time": 0.12756,
+          "solver_trace": [
+            [
+              0,
+              440.0,
+              44
+            ],
+            [
+              2000,
+              230.0,
+              23
+            ],
+            [
+              4000,
+              140.0,
+              14
+            ],
+            [
+              6000,
+              10.0,
+              1
+            ],
+            [
+              8000,
+              40.0,
+              4
+            ],
+            [
+              10000,
+              40.0,
+              4
+            ],
+            [
+              12000,
+              40.0,
+              4
+            ]
+          ]
+        },
+        {
+          "iter": 3,
+          "n_viol": 0,
           "violations_by_rule": {
             "R1": 0,
             "R2": 0,
@@ -4914,29 +5015,31 @@
             "R4": 0,
             "R5": 0
           },
-          "reset_cell": null,
-          "old_value": null,
-          "solver_iterations": 1041,
-          "solver_time": 0.00728,
+          "reset_cells": [],
+          "old_values": [],
+          "solver_iters": 5360,
+          "solver_time": 0.02929,
           "solver_trace": [
-            {
-              "step": 0.0,
-              "temp": 2.5,
-              "energy": 21.0,
-              "violations": 21.0
-            },
-            {
-              "step": 1000.0,
-              "temp": 0.4472,
-              "energy": 8.0,
-              "violations": 8.0
-            },
-            {
-              "step": 1041.0,
-              "temp": 0.4167,
-              "energy": 0.0,
-              "violations": 0.0
-            }
+            [
+              0,
+              410.0,
+              41
+            ],
+            [
+              2000,
+              510.0,
+              51
+            ],
+            [
+              4000,
+              180.0,
+              18
+            ],
+            [
+              5360,
+              0.0,
+              0
+            ]
           ]
         }
       ]
@@ -5025,17 +5128,11 @@
       ],
       "solved": true,
       "num_repairs": 1,
-      "reset_cells": [
-        [
-          0,
-          1
-        ]
-      ],
-      "elapsed_time": 1.50352,
-      "repair_trace": [
+      "elapsed_time": 1.14232,
+      "history": [
         {
-          "iteration": 1,
-          "violations": 6,
+          "iter": 1,
+          "n_viol": 6,
           "violations_by_rule": {
             "R1": 0,
             "R2": 2,
@@ -5043,55 +5140,59 @@
             "R4": 2,
             "R5": 0
           },
-          "reset_cell": [
-            0,
+          "reset_cells": [
+            [
+              1,
+              2
+            ]
+          ],
+          "old_values": [
             1
           ],
-          "old_value": 1,
-          "solver_iterations": 250,
-          "solver_time": 1.27643,
+          "solver_iters": 250,
+          "solver_time": 1.01698,
           "solver_trace": [
             {
-              "epoch": 1.0,
-              "loss": 1.85595,
-              "sat": 0.37789,
-              "violations": 44.0
+              "iter": 1.0,
+              "sat": 0.3779,
+              "loss": 16.02921,
+              "n_viol": 28.0
             },
             {
-              "epoch": 50.0,
-              "loss": 0.71402,
-              "sat": 0.38718,
-              "violations": 10.0
+              "iter": 50.0,
+              "sat": 0.39574,
+              "loss": 1.84188,
+              "n_viol": 12.0
             },
             {
-              "epoch": 100.0,
-              "loss": 0.60744,
-              "sat": 0.42317,
-              "violations": 6.0
+              "iter": 100.0,
+              "sat": 0.40151,
+              "loss": 1.00385,
+              "n_viol": 10.0
             },
             {
-              "epoch": 150.0,
-              "loss": 0.57392,
-              "sat": 0.44138,
-              "violations": 6.0
+              "iter": 150.0,
+              "sat": 0.4491,
+              "loss": 0.77366,
+              "n_viol": 6.0
             },
             {
-              "epoch": 200.0,
-              "loss": 0.56064,
-              "sat": 0.44849,
-              "violations": 6.0
+              "iter": 200.0,
+              "sat": 0.46807,
+              "loss": 0.67653,
+              "n_viol": 6.0
             },
             {
-              "epoch": 250.0,
-              "loss": 0.55473,
-              "sat": 0.45136,
-              "violations": 6.0
+              "iter": 250.0,
+              "sat": 0.47088,
+              "loss": 0.63209,
+              "n_viol": 6.0
             }
           ]
         },
         {
-          "iteration": 2,
-          "violations": 0,
+          "iter": 2,
+          "n_viol": 0,
           "violations_by_rule": {
             "R1": 0,
             "R2": 0,
@@ -5099,54 +5200,54 @@
             "R4": 0,
             "R5": 0
           },
-          "reset_cell": null,
-          "old_value": null,
-          "solver_iterations": 40,
-          "solver_time": 0.22165,
+          "reset_cells": [],
+          "old_values": [],
+          "solver_iters": 30,
+          "solver_time": 0.12293,
           "solver_trace": [
             {
-              "epoch": 1.0,
-              "loss": 1.92937,
-              "sat": 0.38251,
-              "violations": 39.0
+              "iter": 1.0,
+              "sat": 0.38252,
+              "loss": 13.82478,
+              "n_viol": 23.0
             },
             {
-              "epoch": 40.0,
-              "loss": 0.77866,
-              "sat": 0.39022,
-              "violations": 0.0
+              "iter": 30.0,
+              "sat": 0.39686,
+              "loss": 3.07392,
+              "n_viol": 0.0
             }
           ]
         }
       ]
     },
     {
-      "label": "Tabuleiro difícil (dificil_03) com LTN + MaxSAT (degree)",
-      "solver": "ltn",
-      "heuristic": "degree",
+      "label": "Tabuleiro inconsistente (inconsistente_03) com LBM + MaxSAT (random)",
+      "solver": "lbm",
+      "heuristic": "random",
       "initial_board": [
         [
-          0,
-          0,
-          4,
-          3
-        ],
-        [
-          0,
+          3,
           0,
           0,
           0
         ],
         [
           0,
-          4,
+          3,
           0,
           0
         ],
         [
+          3,
           2,
+          1,
+          0
+        ],
+        [
           0,
-          0,
+          4,
+          3,
           0
         ]
       ],
@@ -5154,32 +5255,32 @@
         [
           0,
           0,
-          4,
-          3
-        ],
-        [
-          0,
-          0,
           0,
           0
         ],
         [
           0,
-          4,
+          3,
           0,
           0
         ],
         [
           0,
+          2,
+          1,
+          0
+        ],
+        [
           0,
-          0,
+          4,
+          3,
           0
         ]
       ],
       "solution": [
         [
-          1,
           2,
+          1,
           4,
           3
         ],
@@ -5191,30 +5292,24 @@
         ],
         [
           3,
-          4,
-          1,
-          2
-        ],
-        [
           2,
           1,
-          3,
           4
+        ],
+        [
+          1,
+          4,
+          3,
+          2
         ]
       ],
       "solved": true,
-      "num_repairs": 1,
-      "reset_cells": [
-        [
-          3,
-          0
-        ]
-      ],
-      "elapsed_time": 1.53296,
-      "repair_trace": [
+      "num_repairs": 2,
+      "elapsed_time": 0.29207,
+      "history": [
         {
-          "iteration": 1,
-          "violations": 6,
+          "iter": 1,
+          "n_viol": 6,
           "violations_by_rule": {
             "R1": 0,
             "R2": 2,
@@ -5222,55 +5317,117 @@
             "R4": 2,
             "R5": 0
           },
-          "reset_cell": [
-            3,
-            0
+          "reset_cells": [
+            [
+              3,
+              1
+            ]
           ],
-          "old_value": 2,
-          "solver_iterations": 250,
-          "solver_time": 1.27345,
+          "old_values": [
+            3
+          ],
+          "solver_iters": 24000,
+          "solver_time": 0.12751,
           "solver_trace": [
-            {
-              "epoch": 1.0,
-              "loss": 2.04821,
-              "sat": 0.37789,
-              "violations": 48.0
-            },
-            {
-              "epoch": 50.0,
-              "loss": 0.73153,
-              "sat": 0.38693,
-              "violations": 8.0
-            },
-            {
-              "epoch": 100.0,
-              "loss": 0.62839,
-              "sat": 0.40828,
-              "violations": 8.0
-            },
-            {
-              "epoch": 150.0,
-              "loss": 0.57416,
-              "sat": 0.44476,
-              "violations": 6.0
-            },
-            {
-              "epoch": 200.0,
-              "loss": 0.56094,
-              "sat": 0.45049,
-              "violations": 6.0
-            },
-            {
-              "epoch": 250.0,
-              "loss": 0.55482,
-              "sat": 0.4529,
-              "violations": 6.0
-            }
+            [
+              0,
+              380.0,
+              38
+            ],
+            [
+              2000,
+              350.0,
+              35
+            ],
+            [
+              4000,
+              130.0,
+              13
+            ],
+            [
+              6000,
+              40.0,
+              4
+            ],
+            [
+              8000,
+              40.0,
+              4
+            ],
+            [
+              10000,
+              40.0,
+              4
+            ],
+            [
+              12000,
+              40.0,
+              4
+            ]
           ]
         },
         {
-          "iteration": 2,
-          "violations": 0,
+          "iter": 2,
+          "n_viol": 6,
+          "violations_by_rule": {
+            "R1": 0,
+            "R2": 2,
+            "R3": 2,
+            "R4": 2,
+            "R5": 0
+          },
+          "reset_cells": [
+            [
+              1,
+              1
+            ]
+          ],
+          "old_values": [
+            3
+          ],
+          "solver_iters": 24000,
+          "solver_time": 0.1312,
+          "solver_trace": [
+            [
+              0,
+              650.0,
+              65
+            ],
+            [
+              2000,
+              380.0,
+              38
+            ],
+            [
+              4000,
+              170.0,
+              17
+            ],
+            [
+              6000,
+              40.0,
+              4
+            ],
+            [
+              8000,
+              40.0,
+              4
+            ],
+            [
+              10000,
+              40.0,
+              4
+            ],
+            [
+              12000,
+              40.0,
+              4
+            ]
+          ]
+        },
+        {
+          "iter": 3,
+          "n_viol": 0,
           "violations_by_rule": {
             "R1": 0,
             "R2": 0,
@@ -5278,23 +5435,31 @@
             "R4": 0,
             "R5": 0
           },
-          "reset_cell": null,
-          "old_value": null,
-          "solver_iterations": 50,
-          "solver_time": 0.25734,
+          "reset_cells": [],
+          "old_values": [],
+          "solver_iters": 5932,
+          "solver_time": 0.03243,
           "solver_trace": [
-            {
-              "epoch": 1.0,
-              "loss": 1.96473,
-              "sat": 0.38251,
-              "violations": 37.0
-            },
-            {
-              "epoch": 50.0,
-              "loss": 0.72682,
-              "sat": 0.39133,
-              "violations": 0.0
-            }
+            [
+              0,
+              370.0,
+              37
+            ],
+            [
+              2000,
+              520.0,
+              52
+            ],
+            [
+              4000,
+              210.0,
+              21
+            ],
+            [
+              5932,
+              0.0,
+              0
+            ]
           ]
         }
       ]
