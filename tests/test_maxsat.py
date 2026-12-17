@@ -1,71 +1,117 @@
-"""Testes unitários para o laço de reparo MaxSAT com as 3 heurísticas (Etapa 4)."""
+"""Testes unitários para sudoku/maxsat_repair.py (API oficial do template)."""
 
-import numpy as np
 import pytest
 
-from src.kb import is_valid_solution
-from src.maxsat_repair import solve_with_maxsat
-
-
-# Tabuleiro inconsistente: pista (0, 1) = 1 conflita com (0, 0) = 1 na mesma linha e bloco
-INCONSISTENT_BOARD = np.array(
-    [
-        [1, 1, 3, 0],
-        [0, 4, 0, 2],
-        [2, 0, 0, 3],
-        [0, 3, 2, 0],
-    ]
+from sudoku.kb import build_kb, is_valid_solution
+from sudoku.lbm_solver import LogicalBoltzmannMachine
+from sudoku.ltn_solver import solve as solve_ltn
+from sudoku.maxsat_repair import (
+    HEURISTICS,
+    count_violations,
+    heuristic_degree,
+    heuristic_greedy,
+    heuristic_random,
+    repair,
+    violated_clauses,
 )
 
-CONSISTENT_BOARD = np.array(
-    [
-        [1, 0, 3, 0],
-        [0, 4, 0, 2],
-        [2, 0, 0, 3],
-        [0, 3, 2, 0],
-    ]
-)
+
+INCONSISTENT_BOARD = [
+    [1, 1, 3, 0],
+    [0, 4, 0, 2],
+    [2, 0, 0, 3],
+    [0, 3, 2, 0],
+]
+
+CONSISTENT_BOARD = [
+    [1, 0, 3, 0],
+    [0, 4, 0, 2],
+    [2, 0, 0, 3],
+    [0, 3, 2, 0],
+]
+
+
+def test_heuristics_registered_and_return_valid_1based_cells():
+    assert set(HEURISTICS.keys()) == {"degree", "random", "greedy"}
+    kb = build_kb(INCONSISTENT_BOARD)
+    viols = violated_clauses(INCONSISTENT_BOARD, kb)
+    assert len(viols) > 0
+
+    for name in ("degree", "random", "greedy"):
+        if name == "random":
+            cells = heuristic_random(INCONSISTENT_BOARD, kb, viols, k=1, rng=42)
+        elif name == "degree":
+            cells = heuristic_degree(INCONSISTENT_BOARD, kb, viols, k=1)
+        else:
+            cells = heuristic_greedy(INCONSISTENT_BOARD, kb, viols, k=1)
+        assert len(cells) == 1
+        r, c = cells[0]
+        assert 1 <= r <= 4 and 1 <= c <= 4
+        assert INCONSISTENT_BOARD[r - 1][c - 1] != 0
 
 
 @pytest.mark.parametrize("heuristic", ["degree", "random", "greedy"])
-def test_maxsat_repairs_inconsistent_board_with_lbm(heuristic):
-    res = solve_with_maxsat(
+def test_repair_inconsistent_board_with_lbm(heuristic):
+    call_idx = {"n": 0}
+
+    def lbm_fn(b):
+        call_idx["n"] += 1
+        lbm = LogicalBoltzmannMachine(build_kb(b), lam=10.0)
+        return lbm.solve(b, n_restarts=3, n_steps=15_000, seed=42 + call_idx["n"] * 97)
+
+    res = repair(
         INCONSISTENT_BOARD,
-        solver="lbm",
+        solver_fn=lbm_fn,
+        clauses=build_kb(INCONSISTENT_BOARD),
         heuristic=heuristic,
-        seed=42,
         max_iter=6,
-        solver_kwargs={"max_steps": 6000},
+        k_reset=1,
+        seed=42,
+        verbose=False,
     )
-    assert res.solved, f"MaxSAT ({heuristic}) falhou: viols={res.violations_by_rule}"
-    assert res.num_repairs >= 1
-    assert is_valid_solution(res.solution, res.relaxed_board)
-    assert len(res.repair_trace) >= 2
+    assert set(["solved", "board", "n_repairs", "history"]).issubset(res.keys())
+    assert res["solved"] is True
+    assert res["n_repairs"] >= 1
+    assert is_valid_solution(res["board"], res["relaxed_board"])
+    for step in res["history"]:
+        assert set(["iter", "n_viol", "reset_cells", "board"]).issubset(step.keys())
 
 
-def test_maxsat_repairs_inconsistent_board_with_ltn():
-    res = solve_with_maxsat(
+def test_repair_inconsistent_board_with_ltn():
+    call_idx = {"n": 0}
+
+    def ltn_fn(b):
+        call_idx["n"] += 1
+        return solve_ltn(b, max_iter=350, lr=0.05, seed=42 + call_idx["n"] * 97)
+
+    res = repair(
         INCONSISTENT_BOARD,
-        solver="ltn",
+        solver_fn=ltn_fn,
+        clauses=build_kb(INCONSISTENT_BOARD),
         heuristic="degree",
-        seed=42,
         max_iter=4,
-        solver_kwargs={"max_epochs": 400},
+        k_reset=1,
+        seed=42,
+        verbose=False,
     )
-    assert res.solved
-    assert res.num_repairs >= 1
-    assert is_valid_solution(res.solution, res.relaxed_board)
+    assert res["solved"] is True
+    assert res["n_repairs"] >= 1
+    assert is_valid_solution(res["board"], res["relaxed_board"])
 
 
-def test_maxsat_zero_repairs_when_consistent_solved_first_try():
-    res = solve_with_maxsat(
+def test_repair_zero_repairs_when_consistent_solved():
+    def lbm_fn(b):
+        lbm = LogicalBoltzmannMachine(build_kb(b), lam=10.0)
+        return lbm.solve(b, n_restarts=3, n_steps=20_000, seed=42)
+
+    res = repair(
         CONSISTENT_BOARD,
-        solver="lbm",
+        solver_fn=lbm_fn,
         heuristic="greedy",
-        seed=42,
         max_iter=4,
-        solver_kwargs={"max_steps": 8000},
+        seed=42,
+        verbose=False,
     )
-    assert res.solved
-    assert res.num_repairs == 0
-    assert is_valid_solution(res.solution, CONSISTENT_BOARD)
+    assert res["solved"] is True
+    assert res["n_repairs"] == 0
+    assert count_violations(res["board"], build_kb(CONSISTENT_BOARD)) == 0
