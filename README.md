@@ -32,8 +32,9 @@
 │   ├── experiments.py               # CLI oficial + protocolo experimental completo
 │   ├── plots.py                     # Geração dos gráficos do relatório
 │   └── generate_docs.py             # Consolidação automatizada de README.md e docs/ANALISE.md
+├── sudoku_9x9/                      # Atividade Bônus PF: Sudoku 9x9 (729 vars, 11.988 cláusulas)
 ├── tests/                           # Testes unitários (pytest) + validação cruzada com Minisat
-├── results/                         # results.csv e experiment_results.json
+├── results/                         # results.csv, results_9x9.csv e experiment_results.json
 ├── relatorio/                       # Fontes LaTeX SBC, figuras e relatorio.pdf (<= 6 páginas)
 └── relatorio.pdf                    # Cópia do relatório final SBC (bônus +5%)
 ```
@@ -94,6 +95,17 @@ python -m sudoku.experiments --full-protocol
 python -m sudoku.plots
 python -m sudoku.generate_docs
 ```
+
+### 5. Executar atividade bônus Sudoku 9×9 (Prova Final)
+```bash
+python -m sudoku_9x9.experiments \
+    --benchmark sudoku_9x9/sample_boards_9x9.csv \
+    --out results/results_9x9.csv \
+    --methods ltn lbm ltn+maxsat lbm+maxsat \
+    --seed 42
+```
+
+Detalhes e tabela de resultados 9×9 em [`sudoku_9x9/README.md`](sudoku_9x9/README.md).
 
 ## Tabela de Resultados
 
