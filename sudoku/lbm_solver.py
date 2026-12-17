@@ -126,6 +126,12 @@ class LogicalBoltzmannMachine:
         x = (np.asarray(x_init) > 0.5).astype(np.int8).copy()
 
         n_clauses = len(self._clause_idx)
+        # Peso relativo maior para cláusulas unitárias (R5) no annealing para evitar
+        # que o amostrador troque pistas por outro Sudoku válido distante.
+        sa_weights = np.array(
+            [5.0 if len(lits) == 1 else 1.0 for lits in self._clause_idx],
+            dtype=float,
+        )
         clause_viols = np.array(
             [self._clause_violated_bin(i, x) for i in range(n_clauses)],
             dtype=np.int8,
@@ -154,6 +160,7 @@ class LogicalBoltzmannMachine:
             x[j] ^= 1
 
             delta_v = 0
+            delta_sa = 0.0
             updates: List[Tuple[int, int]] = []
             for ci in var_to_clauses[j]:
                 old_v = int(clause_viols[ci])
@@ -164,12 +171,13 @@ class LogicalBoltzmannMachine:
                         new_v = 0
                         break
                 if new_v != old_v:
-                    delta_v += new_v - old_v
+                    diff = new_v - old_v
+                    delta_v += diff
+                    delta_sa += diff * float(sa_weights[ci])
                     updates.append((ci, new_v))
 
-            delta_e = lam * delta_v
             u = float(gen.random()) if use_integers else float(gen.rand())
-            if delta_e <= 0.0 or u < math.exp(-delta_e / max(tau, 1e-12)):
+            if delta_sa <= 0.0 or u < math.exp(-delta_sa / max(tau, 1e-12)):
                 for ci, new_v in updates:
                     clause_viols[ci] = new_v
                 cur_viol += delta_v
