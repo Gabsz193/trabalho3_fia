@@ -1,63 +1,67 @@
-"""Testes unitários para o solver LBM (Etapa 3)."""
+"""Testes unitários para sudoku/lbm_solver.py (API oficial do template)."""
 
 import numpy as np
 
-from src.kb import board_to_assignment, build_kb, is_valid_solution
-from src.lbm_solver import lbm_energy, sample_lbm_solutions, solve_lbm
-
-
-VALID_SOLUTION = np.array(
-    [
-        [1, 2, 3, 4],
-        [3, 4, 1, 2],
-        [2, 1, 4, 3],
-        [4, 3, 2, 1],
-    ]
-)
-
-MEDIUM_BOARD = np.array(
-    [
-        [1, 0, 3, 0],
-        [0, 4, 0, 2],
-        [2, 0, 0, 3],
-        [0, 3, 2, 0],
-    ]
-)
-
-UNDERDETERMINED_BOARD = np.array(
-    [
-        [1, 0, 0, 0],
-        [0, 0, 0, 0],
-        [0, 0, 0, 0],
-        [0, 0, 0, 0],
-    ]
+from sudoku.kb import build_kb, is_valid_solution
+from sudoku.lbm_solver import (
+    LogicalBoltzmannMachine,
+    board_to_state,
+    sample_lbm_solutions,
+    state_to_board,
 )
 
 
-def test_lbm_energy_zero_for_valid_solution():
+VALID_SOLUTION = [
+    [1, 2, 3, 4],
+    [3, 4, 1, 2],
+    [2, 1, 4, 3],
+    [4, 3, 2, 1],
+]
+
+MEDIUM_BOARD = [
+    [1, 0, 3, 0],
+    [0, 4, 0, 2],
+    [2, 0, 0, 3],
+    [0, 3, 2, 0],
+]
+
+EMPTY_BOARD = [
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+    [0, 0, 0, 0],
+]
+
+
+def test_lbm_energy_and_violations_exact():
     kb = build_kb(MEDIUM_BOARD)
-    x = board_to_assignment(VALID_SOLUTION)
-    assert lbm_energy(kb, x) == 0.0
+    lbm = LogicalBoltzmannMachine(kb, lam=10.0)
+    x_valid = board_to_state(VALID_SOLUTION, noise=0.0)
+    assert lbm.energy(x_valid) == 0.0
+    assert lbm.n_violations(x_valid) == 0
+    assert state_to_board(x_valid, MEDIUM_BOARD) == VALID_SOLUTION
 
-
-def test_lbm_energy_positive_for_invalid_solution():
-    kb = build_kb(MEDIUM_BOARD)
-    broken = VALID_SOLUTION.copy()
-    broken[0, 0] = 2
-    x = board_to_assignment(broken)
-    assert lbm_energy(kb, x) > 0.0
+    broken = [row[:] for row in VALID_SOLUTION]
+    broken[0][0] = 2
+    x_broken = board_to_state(broken, noise=0.0)
+    assert lbm.n_violations(x_broken) > 0
+    assert lbm.energy(x_broken) == 10.0 * lbm.n_violations(x_broken)
 
 
 def test_lbm_solves_medium_board():
-    res = solve_lbm(MEDIUM_BOARD, seed=42, max_steps=10000)
-    assert res.solved, f"LBM falhou no tabuleiro médio: viols={res.violations_by_rule}"
-    assert res.violations == 0
-    assert res.final_energy == 0.0
-    assert is_valid_solution(res.board, MEDIUM_BOARD)
+    kb = build_kb(MEDIUM_BOARD)
+    lbm = LogicalBoltzmannMachine(kb, lam=10.0)
+    res = lbm.solve(MEDIUM_BOARD, n_restarts=3, n_steps=20_000, seed=42)
+    assert set(["x", "board", "energy", "n_viol", "trace"]).issubset(res.keys())
+    assert res["n_viol"] == 0
+    assert res["energy"] == 0.0
+    assert is_valid_solution(res["board"], MEDIUM_BOARD)
+    assert len(res["trace"]) >= 2
+    assert len(res["trace"][0]) == 3
 
 
-def test_lbm_generative_multiple_solutions():
-    sols = sample_lbm_solutions(UNDERDETERMINED_BOARD, n_samples=12, base_seed=10, max_steps=10000)
-    assert len(sols) >= 2, f"Esperava >=2 soluções distintas, obteve {len(sols)}"
-    for s in sols:
-        assert is_valid_solution(s, UNDERDETERMINED_BOARD)
+def test_lbm_generative_from_completely_empty_board():
+    sols = sample_lbm_solutions(EMPTY_BOARD, n_samples=10, base_seed=100, n_steps=20_000)
+    assert len(sols) >= 3, f"Esperava >=3 soluções distintas do tabuleiro vazio, obteve {len(sols)}"
+    for sol in sols:
+        assert is_valid_solution(sol, EMPTY_BOARD)
