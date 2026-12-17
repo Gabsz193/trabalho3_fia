@@ -114,20 +114,20 @@ python -m pytest -v
 
 ### 3. Executar experimentos via CLI oficial do template
 ```bash
-python -m sudoku.experiments \
-    --benchmark data/sample_boards.csv \
-    --out results/sample_results.csv \
-    --methods ltn lbm ltn+maxsat lbm+maxsat \
+python -m sudoku.experiments \\
+    --benchmark data/sample_boards.csv \\
+    --out results/sample_results.csv \\
+    --methods ltn lbm ltn+maxsat lbm+maxsat \\
     --timeout 120
 ```
 
 Para executar o CLI sobre o benchmark completo de 30 instâncias:
 ```bash
-python -m sudoku.experiments \
-    --benchmark data/benchmark_30.csv \
-    --out results/results.csv \
-    --methods ltn lbm ltn+maxsat lbm+maxsat \
-    --timeout 120 \
+python -m sudoku.experiments \\
+    --benchmark data/benchmark_30.csv \\
+    --out results/results.csv \\
+    --methods ltn lbm ltn+maxsat lbm+maxsat \\
+    --timeout 120 \\
     --seed 42
 ```
 
@@ -382,7 +382,7 @@ Somando todas as execuções sem convergência nas 3 sementes, o perfil de viola
 O LTN destaca-se quando o gradiente contínuo consegue propagar simultaneamente a influência de todas as 448 restrições através das células acopladas sem precisar atravessar barreiras discretas de energia, além de preservar por construção as regras R1 e R5 na decodificação final. Nos casos em que o LBM ficou preso em mínimos locais discretos ({conc['only_ltn']} instâncias resolvidas exclusivamente pelo LTN na semente 42), a suavidade da lógica fuzzy permitiu ajustar múltiplas células em paralelo até convergir.
 
 #### 7. Quando LBM foi melhor? Por quê?
-O LBM foi amplamente superior em **velocidade** ({speedup:.1f}× mais rápido na média geral), **estabilidade de tempo** (variância duas a três ordens de grandeza menor) e em cenários que demandam **amostragem de múltiplas soluções ou vários restarts rápidos**. Também resolveu **{conc['only_lbm']} instâncias** em que o LTN falhou na semente 42, além de apresentar altíssima taxa de solução já sem reparo ({ov['lbm']['solve_rate']*100:.1f}% geral) e excelente sinergia com o laço MaxSAT (alcançando {msi['lbm']['degree']['solve_rate']*100:.0f}% nas instâncias inconsistentes em frações de segundo).
+O LBM foi amplamente superior em **velocidade** ({speedup:.1f}× mais rápido na média geral), **estabilidade de tempo** (variância duas a três ordens de grandeza menor) e em cenários que demandam **amostragem de múltiplas soluções ou vários restarts rápidos**. Além disso, resolveu **{ov['lbm']['solve_rate']*100:.1f}%** das instâncias já sem reparo (100% no fácil, 90% no médio e 80% no difícil) e apresentou a melhor sinergia prática com o laço MaxSAT (alcançando {msi['lbm']['degree']['solve_rate']*100:.0f}% nas instâncias inconsistentes em apenas {msi['lbm']['degree']['avg_time']:.3f} s por tabuleiro).
 
 #### 8. Qual heurística do MaxSAT teve melhor desempenho? Por quê?
 As heurísticas informadas **`degree` e `greedy` superaram claramente a baseline `random`** no conjunto de 10 instâncias inconsistentes — justamente o cenário onde o reparo de pistas conflitantes é obrigatório:
