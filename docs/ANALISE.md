@@ -3,11 +3,9 @@
 **Equipe:** Luiz Gabriel Antunes Sena, Bruna Brasil, Jamily Oliveira, Roberta Brasil  
 **Repositório:** `https://github.com/Gabsz193/trabalho3_fia`
 
-> **Divisão de autoria:** Seção 1 por *Luiz Gabriel Antunes Sena*; Seção 2 por *Bruna Brasil*; Seção 3 (3.1 e 3.2) por *Jamily Oliveira*; Seção 4 (Traces) por *Roberta Brasil*; Seção 5 revisada por *toda a equipe*.
-
 ---
 
-## 1. Contexto e abordagens — por Luiz Gabriel Antunes Sena
+## 1. Contexto e abordagens
 
 ### Por que o Sudoku é um problema de raciocínio (e não de busca cega)
 Embora o Sudoku $4\times 4$ possua apenas 16 células, o espaço bruto de atribuições completas sem restrições é $4^{16} = 4.294.967.296$ configurações, enquanto apenas **288** tabuleiros satisfazem todas as regras estruturais. Uma busca cega que gera tabuleiros aleatórios ou explora combinações sem propagar restrições lógicas desperdiça praticamente todo o esforço em estados inválidos. Em contrapartida, tratar o Sudoku como um problema de **raciocínio lógico** significa explicitar suas leis em uma Base de Conhecimento (KB) formal — regras **R1** (exatamente um valor por célula), **R2** (cada dígito uma vez por linha), **R3** (cada dígito uma vez por coluna), **R4** (cada dígito uma vez por bloco $2\times 2$) e **R5** (pistas iniciais) — e usar mecanismos que deduzam, otimizem ou amostrem configurações guiados diretamente pela satisfação dessas cláusulas.
@@ -26,7 +24,7 @@ Uma Máquina de Boltzmann Restrita (RBM) é um modelo generativo porque define u
 
 ---
 
-## 2. Resultados — por Bruna Brasil
+## 2. Resultados
 
 O protocolo experimental avaliou **30 tabuleiros consistentes** distribuídos igualmente em três níveis de dificuldade (10 fáceis com 10 pistas e solução única, 10 médios com 7 pistas e solução única, e 10 difíceis com 4 pistas e múltiplas soluções), exportados em `data/benchmark_30.csv`, além de **10 tabuleiros inconsistentes** (`data/inconsistent_10.csv`) contendo uma pista propositalmente conflitante em R5 para estressar o reparo MaxSAT. Todos os experimentos principais utilizaram a mesma semente (`seed=42`) para comparação direta par a par, e foram repetidos com 3 sementes (`42`, `123` e `999`) para análise de estabilidade.
 
@@ -80,7 +78,7 @@ A tabela abaixo consolida o desempenho das três heurísticas obrigatórias (`de
 
 ---
 
-## 3. Discussão — por Jamily Oliveira
+## 3. Discussão
 
 ### 3.1 Comparação direta LTN × LBM
 
@@ -197,7 +195,7 @@ No benchmark consistente (30 instâncias, semente 42), o **LBM** ganhou **+10.0 
 
 ---
 
-## 4. Trace de resolução (obrigatório) — por Roberta Brasil
+## 4. Trace de resolução (obrigatório)
 
 Abaixo são apresentados **3 casos completos** de execução registrados pelo protocolo experimental, exibindo tabuleiro inicial, trace interno do solver (LTN ou LBM), trace do laço MaxSAT por iteração (violações e células 1-indexadas resetadas), solução final válida e número total de reparos.
 
@@ -289,7 +287,7 @@ Abaixo são apresentados **3 casos completos** de execução registrados pelo pr
 
 ---
 
-## 5. Referências consultadas — por Toda a Equipe
+## 5. Referências consultadas
 
 - **Tran, S., Mota, E., & d'Avila Garcez, A. (2026).** *Reasoning in Neurosymbolic AI: Logical Boltzmann Machines.* Slides e notas de aula, ICOMP/UFAM (`docs/teoria.md`, `docs/neurosymbolic_resumo.md`).
 - **Badreddine, S., d'Avila Garcez, A., Serafini, L., & Spranger, M. (2022).** *Logic Tensor Networks.* Artificial Intelligence, 303, 103649.
