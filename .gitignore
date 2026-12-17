@@ -1,9 +1,12 @@
+.venv/
+venv/
 __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
-.venv/
-venv/
+out.csv
+*.cnf
+resultado.txt
 relatorio/*.aux
 relatorio/*.log
 relatorio/*.bbl
